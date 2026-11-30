@@ -594,7 +594,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v56.1126</footer>
+    <footer class="app-version" aria-label="Versión de la app">v57.1126</footer>
   </div>
 </div>
 
@@ -1581,7 +1581,7 @@ function renderIncome(){
     ['Poder adquisitivo',latestReal==null?'—':`${latestReal.realVsBase>=0?'+':''}${nf.format(latestReal.realVsBase)}%`,baseRow?`vs ${monthLabel(baseRow.month)}`:'Sin base IPC']
   ].map(x=>`<div class="kpi"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><div class="sub">${x[2]}</div></div>`).join('');
 
-  makeChart('incomeSalary','#incomeSalaryChart',{type:'line',data:{labels:rows.map(r=>shortMonth(r.month)),datasets:[{label:'Sueldo',data:rows.map(r=>r.salary),borderColor:palette[0],backgroundColor:palette[0],tension:.25,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>money(ctx.raw)}}},scales:{y:{beginAtZero:false,ticks:{callback:v=>'$'+Intl.NumberFormat('es-AR',{notation:'compact'}).format(v)}}}}});
+  makeChart('incomeSalary','#incomeSalaryChart',{type:'line',data:{labels:rows.map(r=>shortMonth(r.month)),datasets:[{label:'Sueldo',data:rows.map(r=>r.salary),borderColor:palette[0],backgroundColor:palette[0],tension:.25,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>money(ctx.raw),afterLabel:ctx=>{const r=rows[ctx.dataIndex];if(!r||r.raise==null)return 'Sin mes anterior para comparar';const sign=r.raise>0?'↑ ':r.raise<0?'↓ ':'';return `${sign}${r.raise>=0?'+':''}${nf.format(r.raise)}% vs mes anterior`}}}},scales:{y:{beginAtZero:false,ticks:{callback:v=>'$'+Intl.NumberFormat('es-AR',{notation:'compact'}).format(v)}}}}});
 
   makeChart('incomeRaiseInflation','#incomeRaiseInflationChart',{type:'bar',data:{labels:rows.map(r=>shortMonth(r.month)),datasets:[
     {label:'Aumento sueldo',data:rows.map(r=>r.raise),backgroundColor:palette[0]},
