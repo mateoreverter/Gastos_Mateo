@@ -165,6 +165,9 @@ body.dark .pill.edited{background:#233149;color:#aac4ff}
 .saving-table-head .saving-head-copy{min-width:0}
 .saving-table-head .saving-head-copy span{display:block;margin-top:4px}
 .saving-search{width:min(320px,100%);min-width:220px}
+
+.saving-market-card{margin-bottom:14px}.saving-market-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.saving-market-head h3{margin:0 0 3px}.saving-market-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.market-status{font-size:11px;color:var(--muted)}.market-status.good{color:var(--accent)}.market-status.bad{color:var(--bad)}.market-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}.market-table td,.market-table th{white-space:nowrap}.market-symbol{font-size:10px;color:var(--muted);font-weight:650}.market-up{color:var(--accent);font-weight:800}.market-down{color:var(--bad);font-weight:800}.market-flat{color:var(--muted);font-weight:800}.market-noquote{color:var(--muted);font-size:11px}.market-config-list{display:grid;gap:9px;margin-top:12px}.market-config-row{display:grid;grid-template-columns:minmax(110px,.75fr) minmax(180px,1.25fr);gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid var(--border)}.market-config-manual{display:grid;grid-template-columns:minmax(150px,1fr) 110px;gap:8px}.market-source-pill{display:inline-flex;margin-top:4px;padding:3px 7px;border-radius:999px;background:var(--panel2);color:var(--muted);font-size:10px;font-weight:750}.market-config-row:last-child{border-bottom:0}.market-config-asset b{display:block}.market-config-asset small{color:var(--muted)}
+@media(max-width:700px){.market-kpis{grid-template-columns:1fr 1fr}.saving-market-head{align-items:center}.saving-market-actions{width:100%}.saving-market-actions .btn{flex:1}.market-config-row{grid-template-columns:1fr}.saving-market-card .table-scroll{margin:0 -16px;padding:0 16px}}
 .sort-th{padding:0}
 .sort-btn{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;border:0;background:transparent;color:inherit;padding:11px 12px;cursor:pointer;text-transform:uppercase;letter-spacing:.35px;font-size:11px;font-weight:800;text-align:left;white-space:nowrap}
 .sort-btn:hover{background:var(--panel2);color:var(--text)}
@@ -555,9 +558,17 @@ body.dark .app-version{opacity:.58}
 
   <section class="page" id="ahorros">
     <div class="actions" style="justify-content:flex-end;margin-bottom:14px">
-      <button class="btn primary" id="addSavingBtn">+ Agregar movimiento de ahorro</button>
+      <button class="btn primary" id="portfolioConfigBtn">⚙ Configuración de cartera</button>
     </div>
     <div class="grid-kpi" id="savingKpis"></div>
+    <div class="card saving-market-card">
+      <div class="saving-market-head">
+        <div><h3>Cartera a mercado</h3><div class="desc" style="margin-bottom:0">Cotizaciones de Yahoo Finance para las posiciones con símbolo disponible. El P&amp;L es aproximado contra el neto histórico de movimientos.</div></div>
+        <div class="saving-market-actions"><span class="market-status" id="savingMarketStatus">Sin actualizar</span><button class="btn primary" type="button" id="savingMarketRefreshBtn">↻ Actualizar</button></div>
+      </div>
+      <div class="grid-kpi market-kpis" id="savingMarketKpis"></div>
+      <div class="table-scroll"><table class="market-table" id="savingMarketTable"></table></div>
+    </div>
     <div class="grid2">
       <div class="card"><h3>Ahorro neto por mes</h3><div class="desc">Aportes y retiros convertidos a ARS con la cotización mensual.</div><div class="chart-wrap"><canvas id="savingMonthly"></canvas></div></div>
       <div class="card"><h3>Motivos</h3><div class="desc">Flujo neto acumulado por motivo.</div><div class="chart-wrap"><canvas id="savingReason"></canvas></div></div>
@@ -572,7 +583,7 @@ body.dark .app-version{opacity:.58}
     <div class="table-card">
       <div class="table-head saving-table-head">
         <div class="saving-head-copy"><h3>Movimientos de ahorro</h3><span id="savingTableCount">Incluye aportes, retiros, movimientos de cartera y viaje</span></div>
-        <div class="field saving-search"><label>Buscar ticker / activo</label><input id="savingSearch" placeholder="Ej. YPF, PAMP, ESTRA1A..." autocomplete="off"></div>
+        <div class="actions" style="gap:8px;align-items:end"><div class="field saving-search"><label>Buscar ticker / activo</label><input id="savingSearch" placeholder="Ej. YPF, PAMP, ESTRA1A..." autocomplete="off"></div><button class="btn" type="button" id="addSavingBtn">+ Agregar movimiento</button></div>
       </div>
       <div class="table-scroll"><table id="savingTable"></table></div>
     </div>
@@ -596,7 +607,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v61.1126</footer>
+    <footer class="app-version" aria-label="Versión de la app">v63.1226</footer>
   </div>
 </div>
 
@@ -715,6 +726,14 @@ body.dark .app-version{opacity:.58}
   </div>
 </div>
 
+
+<div class="modal-backdrop" id="marketConfigModal">
+  <div class="modal wide">
+    <div class="modal-head"><div><h2>Configuración de cartera</h2><div class="small">Acciones, ETFs y CEDEARs usan ticker Yahoo. Para fondos/letras podés cargar manualmente el valor total actual de la posición.</div></div><button class="close" id="closeMarketConfig">×</button></div>
+    <div class="market-config-list" id="marketConfigList"></div>
+    <div class="form-actions"><button type="button" class="btn" id="cancelMarketConfig">Cancelar</button><button type="button" class="btn primary" id="saveMarketConfig">Guardar y actualizar</button></div>
+  </div>
+</div>
 
 <div class="modal-backdrop" id="giftModal">
   <div class="modal">
@@ -886,6 +905,9 @@ local.paymentAliases = local.paymentAliases && typeof local.paymentAliases === '
 local.salaryOverrides = local.salaryOverrides && typeof local.salaryOverrides === 'object' && !Array.isArray(local.salaryOverrides) ? local.salaryOverrides : {};
 local.extraIncomes = Array.isArray(local.extraIncomes) ? local.extraIncomes : [];
 local.cardBilling = local.cardBilling && typeof local.cardBilling === 'object' && !Array.isArray(local.cardBilling) ? local.cardBilling : {};
+local.marketTickerMap = local.marketTickerMap && typeof local.marketTickerMap === 'object' && !Array.isArray(local.marketTickerMap) ? local.marketTickerMap : {};
+local.marketManualValueMap = local.marketManualValueMap && typeof local.marketManualValueMap === 'object' && !Array.isArray(local.marketManualValueMap) ? local.marketManualValueMap : {};
+local.marketManualCurrencyMap = local.marketManualCurrencyMap && typeof local.marketManualCurrencyMap === 'object' && !Array.isArray(local.marketManualCurrencyMap) ? local.marketManualCurrencyMap : {};
 local.fixedSpecialAdminTab = ['Seguro','Patente'].includes(local.fixedSpecialAdminTab) ? local.fixedSpecialAdminTab : 'Seguro';
 local.hb20FixedTab = ['Seguro','Patente'].includes(local.hb20FixedTab) ? local.hb20FixedTab : 'Seguro';
 if(typeof local.hb20IpcMode!=='boolean') local.hb20IpcMode=false;
@@ -1326,6 +1348,7 @@ function normalizeCloudState(state){
   x.salaryOverrides=x.salaryOverrides&&typeof x.salaryOverrides==='object'&&!Array.isArray(x.salaryOverrides)?x.salaryOverrides:{};
   x.extraIncomes=Array.isArray(x.extraIncomes)?x.extraIncomes:[];
   x.cardBilling=x.cardBilling&&typeof x.cardBilling==='object'&&!Array.isArray(x.cardBilling)?x.cardBilling:{};
+  x.marketTickerMap=x.marketTickerMap&&typeof x.marketTickerMap==='object'&&!Array.isArray(x.marketTickerMap)?x.marketTickerMap:{};x.marketManualValueMap=x.marketManualValueMap&&typeof x.marketManualValueMap==='object'&&!Array.isArray(x.marketManualValueMap)?x.marketManualValueMap:{};x.marketManualCurrencyMap=x.marketManualCurrencyMap&&typeof x.marketManualCurrencyMap==='object'&&!Array.isArray(x.marketManualCurrencyMap)?x.marketManualCurrencyMap:{};
   x.extraIncomes.forEach((r,i)=>{if(!r.__id)r.__id=`cloud-inc-${i}`});
   x.fixedSpecialAdminTab=['Seguro','Patente'].includes(x.fixedSpecialAdminTab)?x.fixedSpecialAdminTab:'Seguro';
   x.hb20FixedTab=['Seguro','Patente'].includes(x.hb20FixedTab)?x.hb20FixedTab:'Seguro';
@@ -1343,7 +1366,7 @@ function localHasPersonalState(x=local){
     x.variables?.length||x.fixed?.length||x.savings?.length||x.gifts?.length||x.changeRequests?.length||
     Object.keys(x.giftPaid||{}).length||Object.keys(x.fxOverrides||{}).length||
     (x.deletedItems||[]).length||Object.keys(x.edits||{}).length||
-    Object.keys(x.salaryOverrides||{}).length||(x.extraIncomes||[]).length||Object.keys(x.cardBilling||{}).length||Object.keys(x.categoryAliases||{}).length||Object.keys(x.paymentAliases||{}).length||
+    Object.keys(x.salaryOverrides||{}).length||(x.extraIncomes||[]).length||Object.keys(x.cardBilling||{}).length||Object.keys(x.marketTickerMap||{}).length||Object.keys(x.marketManualValueMap||{}).length||Object.keys(x.marketManualCurrencyMap||{}).length||Object.keys(x.categoryAliases||{}).length||Object.keys(x.paymentAliases||{}).length||
     JSON.stringify(x.variableCategories||[])!==JSON.stringify(BASE.lists.variableCategories)||
     JSON.stringify(x.paymentMethods||[])!==JSON.stringify(BASE.lists.payments)
   );
@@ -2192,6 +2215,166 @@ function renderCards(){
   sel.onchange=()=>renderCards();
 }
 
+const DEFAULT_YAHOO_SYMBOLS={
+  ADBE:'ADBE.BA',COME:'COME.BA',GOOGL:'GOOGL.BA',IBM:'IBM.BA',PAMP:'PAMP.BA',QCOM:'QCOM.BA',RIO:'RIO.BA',SPOT:'SPOT.BA',SPY:'SPY.BA',VIST:'VIST.BA',YPF:'YPFD.BA'
+};
+const MARKET_CACHE_KEY='mateo_yahoo_quotes_v1';
+let marketQuotes={};
+let marketLastUpdated=null;
+let marketLoading=false;
+let marketAutoTimer=null;
+try{
+  const cached=JSON.parse(localStorage.getItem(MARKET_CACHE_KEY)||'null');
+  if(cached&&cached.quotes&&Date.now()-Number(cached.ts||0)<15*60*1000){marketQuotes=cached.quotes;marketLastUpdated=Number(cached.ts||0)||null}
+}catch(_){ }
+function savingPositionMap(rows=allSavings()){
+  const out={};
+  rows.filter(x=>x.asset&&Number(x.nominal||0)!==0).forEach(x=>{
+    const a=x.asset,amount=Number(x.amount||0),nominal=Math.abs(Number(x.nominal||0));
+    const sign=amount<0?-1:amount>0?1:(Number(x.nominal||0)<0?-1:1);
+    out[a]=(out[a]||0)+sign*nominal;
+  });
+  return out;
+}
+function savingOpenMarketAssets(rows=allSavings()){
+  const pos=savingPositionMap(rows);
+  return Object.entries(pos).filter(([,n])=>Math.abs(n)>0.000001).map(([asset,nominal])=>({asset,nominal})).filter(x=>{
+    const related=rows.filter(r=>r.asset===x.asset);
+    return !related.some(isFundLetterMovement);
+  });
+}
+function savingOpenAllAssets(rows=allSavings()){
+  const pos=savingPositionMap(rows);
+  return Object.entries(pos).filter(([,n])=>Math.abs(n)>0.000001).map(([asset,nominal])=>{
+    const related=rows.filter(r=>r.asset===asset);
+    return {asset,nominal,isManual:related.some(isFundLetterMovement)};
+  });
+}
+function manualMarketValueArs(asset){
+  const raw=Number(local.marketManualValueMap?.[asset]);
+  if(!Number.isFinite(raw)||raw<=0)return null;
+  const cur=String(local.marketManualCurrencyMap?.[asset]||'ARS').toUpperCase();
+  return cur==='USD'?raw*latestFxValue():raw;
+}
+function inferredYahooSymbol(asset,rows=allSavings()){
+  if(Object.prototype.hasOwnProperty.call(local.marketTickerMap||{},asset))return String(local.marketTickerMap[asset]||'').trim();
+  if(DEFAULT_YAHOO_SYMBOLS[asset])return DEFAULT_YAHOO_SYMBOLS[asset];
+  const related=rows.filter(x=>x.asset===asset);
+  const mostlyArs=related.filter(x=>x.currency==='ARS').length>=related.filter(x=>x.currency==='USD').length;
+  if(/[.=^]/.test(asset))return asset;
+  return mostlyArs?`${asset}.BA`:asset;
+}
+function quoteToArs(q,value){
+  if(!q)return null;
+  const c=String(q.currency||'').toUpperCase();
+  if(c==='ARS')return value;
+  if(c==='USD')return value*latestFxValue();
+  return null;
+}
+function marketPriceLabel(q){
+  if(!q||!Number.isFinite(Number(q.price)))return '—';
+  const cur=String(q.currency||'').toUpperCase();
+  return cur==='USD'?money(Number(q.price),'USD'):money(Number(q.price),'ARS');
+}
+function marketTimeLabel(){
+  if(!marketLastUpdated)return 'Sin actualizar';
+  return `Actualizado ${new Date(marketLastUpdated).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}`;
+}
+function renderSavingMarket(rows=allSavings()){
+  const assets=savingOpenAllAssets(rows);
+  const hist=groupSum(rows.filter(x=>x.asset),x=>x.asset,x=>arsValue(x));
+  const valued=[];
+  assets.forEach(p=>{
+    const cost=Number(hist[p.asset]||0);
+    if(p.isManual){
+      const ars=manualMarketValueArs(p.asset),cur=String(local.marketManualCurrencyMap?.[p.asset]||'ARS').toUpperCase(),raw=Number(local.marketManualValueMap?.[p.asset]);
+      const pnl=ars!=null?ars-cost:null,pnlPct=ars!=null&&cost>0?pnl/cost*100:null;
+      valued.push({...p,symbol:'Manual',q:null,native:Number.isFinite(raw)?raw:null,ars,cost,pnl,pnlPct,manualCurrency:cur});
+      return;
+    }
+    const symbol=inferredYahooSymbol(p.asset,rows),q=marketQuotes[symbol];
+    const native=q&&Number.isFinite(Number(q.price))?Number(q.price)*p.nominal:null;
+    const ars=native!=null?quoteToArs(q,native):null;
+    const pnl=ars!=null?ars-cost:null,pnlPct=ars!=null&&cost>0?pnl/cost*100:null;
+    valued.push({...p,symbol,q,native,ars,cost,pnl,pnlPct});
+  });
+  const covered=valued.filter(x=>x.ars!=null),marketTotal=covered.reduce((s,x)=>s+x.ars,0),costTotal=covered.reduce((s,x)=>s+x.cost,0),pnl=marketTotal-costTotal;
+  const yahooCovered=covered.filter(x=>!x.isManual);
+  const dayBase=yahooCovered.reduce((s,x)=>s+(Number(x.q?.previousClose||0)>0?quoteToArs(x.q,Number(x.q.previousClose)*x.nominal)||0:0),0);
+  const dayCurrent=yahooCovered.reduce((s,x)=>s+(x.ars||0),0);
+  const dayPct=dayBase>0?(dayCurrent-dayBase)/dayBase*100:null;
+  const kpis=$('#savingMarketKpis');
+  if(kpis)kpis.innerHTML=[
+    ['Valor de mercado',covered.length?money(marketTotal):'—',covered.length?`≈ ${money(marketTotal/latestFxValue(),'USD')}`:'Sin valuaciones'],
+    ['P&L aprox.',covered.length?money(pnl):'—',covered.length&&costTotal>0?`${pnl>=0?'+':''}${(pnl/costTotal*100).toFixed(1).replace('.',',')}% vs neto histórico`:'Contra movimientos'],
+    ['Variación del día',dayPct==null?'—':`${dayPct>=0?'+':''}${dayPct.toFixed(2).replace('.',',')}%`,'Solo activos con Yahoo'],
+    ['Cobertura',`${covered.length}/${assets.length}`,assets.length?'Yahoo + valores manuales':'Sin posiciones abiertas']
+  ].map(k=>`<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');
+  const table=$('#savingMarketTable');
+  if(table)table.innerHTML='<thead><tr><th>Activo</th><th class="num">Nominal</th><th class="num">Precio / fuente</th><th class="num">Hoy</th><th class="num">Valor mercado</th><th class="num">P&L aprox.</th></tr></thead><tbody>'+(valued.length?valued.map(x=>{
+    if(x.isManual){
+      return `<tr><td><b>${escHtml(x.asset)}</b><div class="market-symbol">Valor manual</div></td><td class="num">${nf.format(x.nominal)}</td><td class="num">${x.ars==null?'<span class="market-noquote">Sin valor cargado</span>':`${money(x.native,x.manualCurrency)} total`}</td><td class="num market-flat">—</td><td class="num">${x.ars==null?'<span class="market-noquote">Sin valuación</span>':money(x.ars)}</td><td class="num ${x.pnl==null?'':x.pnl>=0?'good':'bad'}">${x.pnl==null?'—':`${money(x.pnl)}${x.pnlPct==null?'':` · ${x.pnlPct>=0?'+':''}${x.pnlPct.toFixed(1).replace('.',',')}%`}`}</td></tr>`;
+    }
+    const ch=x.q&&Number.isFinite(Number(x.q.changePercent))?Number(x.q.changePercent):null;
+    const cls=ch==null?'market-flat':ch>0?'market-up':ch<0?'market-down':'market-flat';
+    return `<tr><td><b>${escHtml(x.asset)}</b><div class="market-symbol">${x.symbol?escHtml(x.symbol):'Sin ticker Yahoo'}</div></td><td class="num">${nf.format(x.nominal)}</td><td class="num">${marketPriceLabel(x.q)}</td><td class="num ${cls}">${ch==null?'—':`${ch>=0?'+':''}${ch.toFixed(2).replace('.',',')}%`}</td><td class="num">${x.ars==null?'<span class="market-noquote">Sin cotización</span>':money(x.ars)}</td><td class="num ${x.pnl==null?'':x.pnl>=0?'good':'bad'}">${x.pnl==null?'—':`${money(x.pnl)}${x.pnlPct==null?'':` · ${x.pnlPct>=0?'+':''}${x.pnlPct.toFixed(1).replace('.',',')}%`}`}</td></tr>`;
+  }).join(''):'<tr><td colspan="6"><div class="empty">No hay posiciones abiertas.</div></td></tr>')+'</tbody>';
+  const status=$('#savingMarketStatus');if(status){status.textContent=marketLoading?'Actualizando…':marketTimeLabel();status.className=`market-status ${marketLoading?'':marketLastUpdated?'good':''}`}
+}
+async function fetchYahooFallback(symbol){
+  const target=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1d&interval=5m&includePrePost=false`;
+  const r=await fetch('https://proxy.cors.dev/'+target,{credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error(`${symbol}: ${r.status}`);
+  const j=await r.json(),result=j?.chart?.result?.[0];if(!result)throw new Error(`${symbol}: sin datos`);const meta=result.meta||{};
+  const closes=result.indicators?.quote?.[0]?.close||[],last=[...closes].reverse().find(v=>Number.isFinite(Number(v)));
+  const price=Number(meta.regularMarketPrice??last),previousClose=Number(meta.previousClose??meta.chartPreviousClose);
+  return {symbol,price:Number.isFinite(price)?price:null,previousClose:Number.isFinite(previousClose)?previousClose:null,currency:meta.currency||'',exchange:meta.exchangeName||meta.fullExchangeName||'',marketState:meta.marketState||'',time:meta.regularMarketTime||null,changePercent:Number.isFinite(previousClose)&&previousClose!==0&&Number.isFinite(price)?(price-previousClose)/previousClose*100:null};
+}
+async function loadYahooQuotes(symbols){
+  try{
+    const r=await fetch(`/api/yahoo?symbols=${encodeURIComponent(symbols.join(','))}`,{cache:'no-store'});
+    if(r.ok){const j=await r.json();if(Array.isArray(j.quotes))return j.quotes}
+  }catch(_){ }
+  const settled=await Promise.allSettled(symbols.map(fetchYahooFallback));
+  return settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
+}
+async function refreshMarketQuotes(force=false){
+  if(marketLoading)return;
+  if(!force&&marketLastUpdated&&Date.now()-marketLastUpdated<110000){renderSavingMarket();return}
+  const rows=allSavings(),symbols=[...new Set(savingOpenMarketAssets(rows).map(x=>inferredYahooSymbol(x.asset,rows)).filter(Boolean))];
+  if(!symbols.length){renderSavingMarket(rows);return}
+  marketLoading=true;renderSavingMarket(rows);
+  try{
+    const quotes=await loadYahooQuotes(symbols);
+    quotes.forEach(q=>{if(q?.symbol)marketQuotes[q.symbol]=q});
+    marketLastUpdated=Date.now();
+    localStorage.setItem(MARKET_CACHE_KEY,JSON.stringify({ts:marketLastUpdated,quotes:marketQuotes}));
+    renderSavingMarket(rows);
+  }catch(err){console.error('Yahoo Finance',err);const s=$('#savingMarketStatus');if(s){s.textContent='No pude actualizar';s.className='market-status bad'}}
+  finally{marketLoading=false;renderSavingMarket(rows)}
+}
+function openMarketConfig(){
+  const rows=allSavings(),assets=savingOpenAllAssets(rows),box=$('#marketConfigList');
+  box.innerHTML=assets.length?assets.map(x=>{
+    if(x.isManual){
+      const val=local.marketManualValueMap?.[x.asset]??'',cur=String(local.marketManualCurrencyMap?.[x.asset]||'ARS');
+      return `<div class="market-config-row"><div class="market-config-asset"><b>${escHtml(x.asset)}</b><small>${nf.format(x.nominal)} nominales actuales</small><span class="market-source-pill">Fondo / letra · valuación manual</span></div><div class="market-config-manual"><div class="field"><label>Valor total actual de la posición</label><input type="number" min="0" step="0.01" data-market-manual-asset="${escHtml(x.asset)}" value="${escHtml(String(val))}" placeholder="Ej. 1250000"></div><div class="field"><label>Moneda</label><select data-market-manual-currency="${escHtml(x.asset)}"><option value="ARS" ${cur==='ARS'?'selected':''}>ARS</option><option value="USD" ${cur==='USD'?'selected':''}>USD</option></select></div></div></div>`;
+    }
+    return `<div class="market-config-row"><div class="market-config-asset"><b>${escHtml(x.asset)}</b><small>${nf.format(x.nominal)} nominales actuales</small><span class="market-source-pill">Yahoo Finance</span></div><div class="field"><label>Ticker Yahoo</label><input data-market-asset="${escHtml(x.asset)}" value="${escHtml(inferredYahooSymbol(x.asset,rows))}" placeholder="Ej. ${escHtml(x.asset)}.BA"></div></div>`;
+  }).join(''):'<div class="empty">No hay posiciones abiertas para configurar.</div>';
+  $('#marketConfigModal').classList.add('show');
+}
+function setupMarketTracking(){
+  $('#savingMarketRefreshBtn')?.addEventListener('click',()=>refreshMarketQuotes(true));
+  $('#portfolioConfigBtn')?.addEventListener('click',openMarketConfig);
+  const modal=$('#marketConfigModal');if(modal){const close=()=>modal.classList.remove('show');$('#closeMarketConfig')?.addEventListener('click',close);$('#cancelMarketConfig')?.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});$('#saveMarketConfig')?.addEventListener('click',()=>{
+    $$('#marketConfigList [data-market-asset]').forEach(input=>{const asset=input.dataset.marketAsset,value=input.value.trim();if(value)local.marketTickerMap[asset]=value;else delete local.marketTickerMap[asset]});
+    $$('#marketConfigList [data-market-manual-asset]').forEach(input=>{const asset=input.dataset.marketManualAsset,value=Number(input.value);if(Number.isFinite(value)&&value>0)local.marketManualValueMap[asset]=value;else delete local.marketManualValueMap[asset]});
+    $$('#marketConfigList [data-market-manual-currency]').forEach(sel=>{local.marketManualCurrencyMap[sel.dataset.marketManualCurrency]=sel.value||'ARS'});
+    saveLocal();close();marketLastUpdated=null;renderSavingMarket();refreshMarketQuotes(true)
+  })}
+  marketAutoTimer=setInterval(()=>{if($('#ahorros')?.classList.contains('active'))refreshMarketQuotes(false)},120000);
+}
+
 function renderSavings(){
   const rows=allSavings();
   const total=rows.reduce((s,x)=>s+arsValue(x),0);
@@ -2244,7 +2427,9 @@ function renderSavings(){
     afterLabel:ctx=>` Monto neto según movimientos: ${money(assets[ctx.dataIndex]?.ars||0)}`,
     footer:()=> 'Monto histórico según movimientos; no es valuación de mercado.'
   }}},scales:{x:{ticks:{callback:v=>Intl.NumberFormat('es-AR',{notation:'compact',maximumFractionDigits:1}).format(v)},title:{display:true,text:'Nominales netos'}},y:{ticks:{autoSkip:false}}}}});
+  renderSavingMarket(rows);
   renderSavingsTable(rows);
+  if(!marketLastUpdated && !marketLoading) setTimeout(()=>refreshMarketQuotes(false),0);
 }
 
 
@@ -2980,7 +3165,7 @@ function setupModal(){
     const blob=new Blob([JSON.stringify(local,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo_mis_gastos.json';a.click();URL.revokeObjectURL(a.href);
   });
 }
-setTabs(); setupTheme(); setupAdmin(); setupCardBilling(); setupModal(); setupSavingModal(); setupGiftModal(); setupSavingsTableInteractions(); setupChangeManager(); setupMobileExperience(); if(isMobileDashboard())renderVariables(); else renderSummary(); refreshInflationData(); fetchFxData(); setupCloud();
+setTabs(); setupTheme(); setupAdmin(); setupCardBilling(); setupModal(); setupSavingModal(); setupGiftModal(); setupSavingsTableInteractions(); setupMarketTracking(); setupChangeManager(); setupMobileExperience(); if(isMobileDashboard())renderVariables(); else renderSummary(); refreshInflationData(); fetchFxData(); setupCloud();
 </script>
 </body>
 </html>
