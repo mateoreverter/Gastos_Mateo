@@ -167,8 +167,8 @@ body.dark .pill.edited{background:#233149;color:#aac4ff}
 .saving-table-head .saving-head-copy span{display:block;margin-top:4px}
 .saving-search{width:min(320px,100%);min-width:220px}
 
-.saving-market-card{margin-bottom:14px}.saving-market-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.saving-market-head h3{margin:0 0 3px}.saving-market-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.market-status{font-size:11px;color:var(--muted)}.market-status.good{color:var(--accent)}.market-status.bad{color:var(--bad)}.market-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}.market-table td,.market-table th{white-space:nowrap}.market-symbol{font-size:10px;color:var(--muted);font-weight:650}.market-up{color:var(--accent);font-weight:800}.market-down{color:var(--bad);font-weight:800}.market-flat{color:var(--muted);font-weight:800}.market-noquote{color:var(--muted);font-size:11px}.market-config-list{display:grid;gap:9px;margin-top:12px;width:100%;overflow:hidden}.market-config-row{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid var(--border)}.market-config-manual{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,140px);gap:8px;align-items:end}.market-config-list .field{min-width:0;width:100%}.market-config-list input,.market-config-list select{width:100%;max-width:100%;box-sizing:border-box}.market-source-pill{display:inline-flex;margin-top:4px;padding:3px 7px;border-radius:999px;background:var(--panel2);color:var(--muted);font-size:10px;font-weight:750}.market-config-row:last-child{border-bottom:0}.market-config-asset b{display:block}.market-config-asset small{color:var(--muted)}
-@media(max-width:900px){.market-config-row{grid-template-columns:1fr}.market-config-manual{grid-template-columns:1fr}}
+.saving-market-card{margin-bottom:14px}.saving-market-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.saving-market-head h3{margin:0 0 3px}.saving-market-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.market-status{font-size:11px;color:var(--muted)}.market-status.good{color:var(--accent)}.market-status.bad{color:var(--bad)}.market-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}.market-table td,.market-table th{white-space:nowrap}.market-symbol{font-size:10px;color:var(--muted);font-weight:650}.market-up{color:var(--accent);font-weight:800}.market-down{color:var(--bad);font-weight:800}.market-flat{color:var(--muted);font-weight:800}.market-noquote{color:var(--muted);font-size:11px}.market-config-list{display:grid;gap:9px;margin-top:12px;width:100%;overflow:hidden}.market-config-row{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:14px;align-items:end;padding:12px 0;border-bottom:1px solid var(--border)}.market-config-controls{display:grid;grid-template-columns:minmax(135px,.55fr) minmax(0,1fr);gap:8px;align-items:end}.market-config-manual{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,140px);gap:8px;align-items:end}.market-config-list .field{min-width:0;width:100%}.market-config-list input,.market-config-list select{width:100%;max-width:100%;box-sizing:border-box}.market-source-pill{display:inline-flex;margin-top:4px;padding:3px 7px;border-radius:999px;background:var(--panel2);color:var(--muted);font-size:10px;font-weight:750}.market-config-row:last-child{border-bottom:0}.market-config-asset b{display:block}.market-config-asset small{color:var(--muted)}
+@media(max-width:900px){.market-config-row{grid-template-columns:1fr}.market-config-controls,.market-config-manual{grid-template-columns:1fr}}
 @media(max-width:700px){.market-kpis{grid-template-columns:1fr 1fr}.saving-market-head{align-items:center}.saving-market-actions{width:100%}.saving-market-actions .btn{flex:1}.market-config-row{grid-template-columns:1fr}.market-config-manual{grid-template-columns:1fr}.saving-market-card .table-scroll{margin:0 -16px;padding:0 16px}}
 .sort-th{padding:0}
 .sort-btn{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;border:0;background:transparent;color:inherit;padding:11px 12px;cursor:pointer;text-transform:uppercase;letter-spacing:.35px;font-size:11px;font-weight:800;text-align:left;white-space:nowrap}
@@ -609,7 +609,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v64.1226</footer>
+    <footer class="app-version" aria-label="Versión de la app">v65.1226</footer>
   </div>
 </div>
 
@@ -2357,11 +2357,12 @@ async function refreshMarketQuotes(force=false){
 function openMarketConfig(){
   const rows=allSavings(),assets=savingOpenAllAssets(rows),box=$('#marketConfigList');
   box.innerHTML=assets.length?assets.map(x=>{
+    const nominalField=`<div class="field"><label>Tenencia actual</label><input type="number" min="0" step="0.000001" data-market-nominal="${escHtml(x.asset)}" value="${escHtml(String(Number(x.nominal.toFixed(6))))}"></div>`;
     if(x.isManual){
       const val=local.marketManualValueMap?.[x.asset]??'',cur=String(local.marketManualCurrencyMap?.[x.asset]||'ARS');
-      return `<div class="market-config-row"><div class="market-config-asset"><b>${escHtml(x.asset)}</b><small>${nf.format(x.nominal)} nominales actuales</small><span class="market-source-pill">Fondo / letra · valuación manual</span></div><div class="market-config-manual"><div class="field"><label>Valor total actual de la posición</label><input type="number" min="0" step="0.01" data-market-manual-asset="${escHtml(x.asset)}" value="${escHtml(String(val))}" placeholder="Ej. 1250000"></div><div class="field"><label>Moneda</label><select data-market-manual-currency="${escHtml(x.asset)}"><option value="ARS" ${cur==='ARS'?'selected':''}>ARS</option><option value="USD" ${cur==='USD'?'selected':''}>USD</option></select></div></div></div>`;
+      return `<div class="market-config-row"><div class="market-config-asset"><b>${escHtml(x.asset)}</b><small>${nf.format(x.nominal)} nominales actuales</small><span class="market-source-pill">Fondo / letra · valuación manual</span></div><div class="market-config-controls">${nominalField}<div class="market-config-manual"><div class="field"><label>Valor total actual de la posición</label><input type="number" min="0" step="0.01" data-market-manual-asset="${escHtml(x.asset)}" value="${escHtml(String(val))}" placeholder="Ej. 1250000"></div><div class="field"><label>Moneda</label><select data-market-manual-currency="${escHtml(x.asset)}"><option value="ARS" ${cur==='ARS'?'selected':''}>ARS</option><option value="USD" ${cur==='USD'?'selected':''}>USD</option></select></div></div></div></div>`;
     }
-    return `<div class="market-config-row"><div class="market-config-asset"><b>${escHtml(x.asset)}</b><small>${nf.format(x.nominal)} nominales actuales</small><span class="market-source-pill">Yahoo Finance</span></div><div class="field"><label>Ticker Yahoo</label><input data-market-asset="${escHtml(x.asset)}" value="${escHtml(inferredYahooSymbol(x.asset,rows))}" placeholder="Ej. ${escHtml(x.asset)}.BA"></div></div>`;
+    return `<div class="market-config-row"><div class="market-config-asset"><b>${escHtml(x.asset)}</b><small>${nf.format(x.nominal)} nominales actuales</small><span class="market-source-pill">Yahoo Finance</span></div><div class="market-config-controls">${nominalField}<div class="field"><label>Ticker Yahoo</label><input data-market-asset="${escHtml(x.asset)}" value="${escHtml(inferredYahooSymbol(x.asset,rows))}" placeholder="Ej. ${escHtml(x.asset)}.BA"></div></div></div>`;
   }).join(''):'<div class="empty">No hay posiciones abiertas para configurar.</div>';
   $('#marketConfigModal').classList.add('show');
 }
@@ -2369,10 +2370,20 @@ function setupMarketTracking(){
   $('#savingMarketRefreshBtn')?.addEventListener('click',()=>refreshMarketQuotes(true));
   $('#portfolioConfigBtn')?.addEventListener('click',openMarketConfig);
   const modal=$('#marketConfigModal');if(modal){const close=()=>modal.classList.remove('show');$('#closeMarketConfig')?.addEventListener('click',close);$('#cancelMarketConfig')?.addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});$('#saveMarketConfig')?.addEventListener('click',()=>{
+    const rowsBefore=allSavings(),positionsBefore=savingPositionMap(rowsBefore),today=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
     $$('#marketConfigList [data-market-asset]').forEach(input=>{const asset=input.dataset.marketAsset,value=input.value.trim();if(value)local.marketTickerMap[asset]=value;else delete local.marketTickerMap[asset]});
     $$('#marketConfigList [data-market-manual-asset]').forEach(input=>{const asset=input.dataset.marketManualAsset,value=Number(input.value);if(Number.isFinite(value)&&value>0)local.marketManualValueMap[asset]=value;else delete local.marketManualValueMap[asset]});
     $$('#marketConfigList [data-market-manual-currency]').forEach(sel=>{local.marketManualCurrencyMap[sel.dataset.marketManualCurrency]=sel.value||'ARS'});
-    saveLocal();close();marketLastUpdated=null;renderSavingMarket();refreshMarketQuotes(true)
+    $$('#marketConfigList [data-market-nominal]').forEach(input=>{
+      const asset=input.dataset.marketNominal,target=Number(input.value),current=Number(positionsBefore[asset]||0);
+      if(!Number.isFinite(target)||target<0)return;
+      const diff=target-current;
+      if(Math.abs(diff)<=0.000001)return;
+      const related=rowsBefore.filter(r=>r.asset===asset),last=related.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).pop();
+      const isFundLetter=related.some(isFundLetterMovement);
+      local.savings.push({date:today,asset,reason:'Corrección de Cartera',currency:last?.currency||'ARS',amount:0,nominal:diff,isFundLetter,__local:true,__id:uid('sav')});
+    });
+    saveLocal();close();marketLastUpdated=null;refreshDataViews();renderSavingMarket();refreshMarketQuotes(true)
   })}
   marketAutoTimer=setInterval(()=>{if($('#ahorros')?.classList.contains('active'))refreshMarketQuotes(false)},120000);
 }
