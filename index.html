@@ -151,11 +151,6 @@ body.dark .pill.edited{background:#233149;color:#aac4ff}
 .batch-option.show{display:flex}.batch-option .batch-copy{min-width:0}.batch-option b{display:block;font-size:13px}.batch-option small{display:block;color:var(--muted);margin-top:3px;line-height:1.35}.batch-check{display:flex;align-items:center;gap:9px;cursor:pointer;white-space:nowrap;font-size:13px;font-weight:750}.batch-check input{width:18px;height:18px;min-height:auto;accent-color:var(--accent)}
 .batch-status{font-size:12px;color:var(--accent);font-weight:750;margin-left:auto}.batch-status:empty{display:none}
 .chart-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:10px}
-.overview-series-controls{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
-.overview-series-toggle{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;user-select:none}
-.overview-series-toggle input{width:15px;height:15px;min-height:0;margin:0;accent-color:var(--accent);cursor:pointer}
-.overview-series-toggle.off{opacity:.55}
-@media(max-width:700px){.overview-series-controls{gap:6px}.overview-series-toggle{padding:7px 9px;font-size:11px}}
 .chart-card-head .copy{min-width:0;flex:1}
 .check-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-size:12px;font-weight:700;user-select:none}
 .check-toggle input[type="checkbox"]{width:17px;height:17px;min-height:0;padding:0;margin:0;accent-color:var(--accent);cursor:pointer}
@@ -497,7 +492,8 @@ body.dark .app-version{opacity:.58}
   #ahorros .saving-market-head>div:first-child{
     display:flex;align-items:center;align-self:center;min-width:0;
   }
-  #ahorros .saving-market-head .section-title-row{    align-items:center;min-height:30px;gap:7px;
+  #ahorros .saving-market-head .section-title-row{
+    align-items:center;min-height:30px;gap:7px;
   }
   #ahorros .saving-market-head .section-title-row h3{
     margin:0;line-height:1.25;
@@ -538,6 +534,43 @@ body.dark .app-version{opacity:.58}
   #ahorros .saving-market-actions{align-items:center}
 }
 
+
+/* v74: Menos ruido visual, controles de información y barras de categorías a ancho completo. */
+.income-page-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.income-page-head .income-title-row h2{margin:0;font-size:20px;letter-spacing:-.25px}
+.income-page-head .income-desktop-info{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;padding:0;color:color-mix(in srgb,var(--accent) 48%,var(--muted));border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border));background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
+.income-page-head .income-desktop-info .info-symbol{width:11px;height:11px}
+.income-page-head .income-help-popover{left:0;right:auto;width:270px;max-width:80vw}
+.income-help-popover strong,.title-income-popover strong{display:block;margin-bottom:5px}
+.income-help-popover p,.title-income-popover p{margin:0 0 10px}
+.mobile-category-bars{display:none}
+.title-income-info{display:none}
+.title-income-popover{display:none}
+@media(max-width:700px){
+  .title{width:100%}
+  .app-heading-row{display:flex;align-items:center;justify-content:center;gap:9px;position:relative;min-width:0;width:100%}
+  .app-heading-row #appTitle{padding-left:0;min-width:0;text-align:center}
+  .title-income-info.visible{display:inline-grid!important;place-items:center;width:19px;height:19px;min-width:19px;min-height:19px;padding:0;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border));background:color-mix(in srgb,var(--accent) 12%,var(--panel2));color:color-mix(in srgb,var(--accent) 48%,var(--muted));border-radius:6px}
+  .title-income-info .info-symbol{width:11px;height:11px}
+  .title-income-popover{z-index:60;left:50%;right:auto;transform:translateX(-50%);top:calc(100% + 10px);width:min(310px,calc(100vw - 36px));max-width:calc(100vw - 36px);text-align:left}
+  .title-income-popover.show{display:block}
+  #ingresos .income-page-head{display:none}
+  #variables #varCategoryWrap{display:none!important}
+  #variables #varCategoryMobile{display:grid;gap:2px;max-height:440px;overflow-y:auto;overscroll-behavior-y:contain;padding:2px 2px 4px 0;margin-top:9px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+  #variables .mobile-category-item{display:block;width:100%;padding:10px 9px 9px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text);text-align:left;cursor:pointer;min-width:0;transition:background .18s ease,border-color .18s ease}
+  #variables .mobile-category-item:active{background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+  #variables .mobile-category-item.selected{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border-color:color-mix(in srgb,var(--accent) 27%,var(--border))}
+  #variables .mobile-category-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;min-width:0}
+  #variables .mobile-category-name{display:flex;align-items:center;gap:9px;min-width:0;font-size:12px;font-weight:700}
+  #variables .mobile-category-rank{font-size:10px;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:650;flex:0 0 20px}
+  #variables .mobile-category-text{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #variables .mobile-category-amount{white-space:nowrap;font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--text)}
+  #variables .mobile-category-track{display:block;width:100%;height:12px;background:color-mix(in srgb,var(--accent) 10%,var(--panel2));border-radius:5px;overflow:hidden}
+  #variables .mobile-category-fill{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#247b65,#4ab28f);min-width:3px}
+  #variables .mobile-category-item:first-child .mobile-category-fill{background:linear-gradient(90deg,#1a8b68,#54bd92)}
+  #variables .mobile-category-empty{color:var(--muted);font-size:12px;padding:18px 4px}
+}
+
 </style>
 </head>
 <body class="auth-pending">
@@ -570,8 +603,11 @@ body.dark .app-version{opacity:.58}
       <span class="mobile-sync-only" id="mobileSyncDot" title="Sin conectar" aria-label="Estado de sincronización"></span>
     </div>
     <div class="title">
-      <h1 id="appTitle">Mis Gastos</h1>
-      <p>Ingresos, gastos, ahorro y cuotas en un solo lugar.</p>
+      <div class="app-heading-row">
+        <h1 id="appTitle">Mis Gastos</h1>
+        <button class="title-income-info mobile-info-trigger" id="incomeInfoMobileBtn" type="button" aria-label="Información sobre ingresos y poder adquisitivo" aria-expanded="false" title="Información sobre el IPC"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
+        <div class="mobile-info-popover title-income-popover" id="incomeInfoMobilePop" role="note"><strong>Ingresos y poder adquisitivo</strong><p>El IPC se actualiza automáticamente desde fuentes públicas y prioriza los últimos datos oficiales confirmados por INDEC.</p><div class="income-status" id="incomeInflationStatusMobile"><span class="income-status-dot"></span><span id="incomeInflationStatusTextMobile">Cargando IPC…</span></div></div>
+      </div>
     </div>
     <div class="actions">
       <span class="sync-pill" id="syncPill" title="Estado de sincronización"><span class="sync-dot"></span><span id="syncStatus">Sin conectar</span></span>
@@ -616,23 +652,24 @@ body.dark .app-version{opacity:.58}
     <div class="status-row" id="statusRow"></div>
     <div class="grid-kpi" id="summaryKpis"></div>
     <div class="grid2">
-      <div class="card"><div class="section-title-row"><h3>Evolución mensual</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Sueldo, gastos fijos, variables y ahorro neto. Elegí qué series querés ver.</div></div><div class="desc mobile-info-source">Sueldo, gastos fijos, variables y ahorro neto. Elegí qué series querés ver.</div><div class="overview-series-controls" id="overviewSeriesControls"><label class="overview-series-toggle"><input type="checkbox" data-overview-series="salary" checked><span>Sueldo</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="fixed" checked><span>Gasto fijo</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="variable" checked><span>Gasto variable</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="savings" checked><span>Ahorro neto</span></label></div><div class="chart-wrap"><canvas id="overviewChart"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Evolución mensual</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Sueldo, gastos fijos, variables y ahorro neto. Tocá la leyenda inferior para mostrar u ocultar series.</div></div><div class="desc mobile-info-source">Sueldo, gastos fijos, variables y ahorro neto. Tocá la leyenda inferior para mostrar u ocultar series.</div><div class="chart-wrap"><canvas id="overviewChart"></canvas></div></div>
       <div class="card"><div class="section-title-row"><h3>Gastos vs sueldo</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Meses con sueldo y gastos disponibles.</div></div><div class="desc mobile-info-source">Meses con sueldo y gastos disponibles.</div><div class="chart-wrap"><canvas id="ratioChart"></canvas></div></div>
     </div>
     <div class="grid2">
       <div class="card"><div class="section-title-row"><h3>Composición de gastos</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Fijos + variables para los meses con información disponible.</div></div><div class="desc mobile-info-source">Fijos + variables para los meses con información disponible.</div><div class="chart-wrap sm"><canvas id="mixChart"></canvas></div></div>
       <div class="card"><div class="top-expenses-head"><div><div class="section-title-row"><h3>Top 10 gastos del mes</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Mayores gastos fijos y variables del mes seleccionado.</div></div><div class="desc mobile-info-source" id="topExpensesDesc">Mayores gastos fijos y variables del mes seleccionado.</div></div><select id="topExpensesMonth" class="top-expenses-month" aria-label="Mes del Top 10"></select></div><div class="top-expenses-layout"><div class="top-expenses-chart"><canvas id="topExpensesChart"></canvas></div><div class="top-expenses-legend" id="topExpensesLegend"></div></div></div>
     </div>
-    <div class="table-card"><div class="table-head"><h3>Resumen mensual</h3><span>Datos consolidados del dashboard</span></div><div class="table-scroll"><table id="summaryTable"></table></div></div>
+    <div class="table-card"><div class="table-head"><h3>Resumen mensual</h3></div><div class="table-scroll"><table id="summaryTable"></table></div></div>
   </section>
 
   <section class="page" id="ingresos">
-    <div class="actions" style="justify-content:flex-end;margin-bottom:14px">
-      <button class="btn primary" id="addSalaryBtn">+ Agregar ingreso</button>
-    </div>
-    <div class="income-source">
-      <div><strong>Ingresos y poder adquisitivo</strong><br>El IPC se actualiza automáticamente desde fuentes públicas y prioriza los últimos datos oficiales confirmados por INDEC.</div>
-      <div class="income-status" id="incomeInflationStatus"><span class="income-status-dot"></span><span id="incomeInflationStatusText">Cargando IPC…</span></div>
+    <div class="income-page-head">
+      <div class="section-title-row income-title-row">
+        <h2>Ingresos</h2>
+        <button type="button" class="mobile-info-trigger income-desktop-info" aria-label="Información sobre ingresos y poder adquisitivo" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
+        <div class="mobile-info-popover income-help-popover" role="note"><strong>Ingresos y poder adquisitivo</strong><p>El IPC se actualiza automáticamente desde fuentes públicas y prioriza los últimos datos oficiales confirmados por INDEC.</p><div class="income-status" id="incomeInflationStatus"><span class="income-status-dot"></span><span id="incomeInflationStatusText">Cargando IPC…</span></div></div>
+      </div>
+      <div class="actions" style="justify-content:flex-end"><button class="btn primary" id="addSalaryBtn">+ Agregar ingreso</button></div>
     </div>
     <div class="grid-kpi" id="incomeKpis"></div>
     <div class="grid2">
@@ -699,7 +736,7 @@ body.dark .app-version{opacity:.58}
     </div>
     <div class="grid-kpi" id="varKpis"></div>
     <div class="grid2">
-      <div class="card"><h3>Gasto por categoría</h3><div class="chart-wrap scroll-y" style="margin-top:10px" id="varCategoryWrap"><div class="chart-scroll-inner" id="varCategoryChartInner"><canvas id="varCategoryChart"></canvas></div></div></div>
+      <div class="card"><h3>Gasto por categoría</h3><div class="mobile-category-bars" id="varCategoryMobile" aria-label="Gasto por categoría, tocá una barra para filtrar"></div><div class="chart-wrap scroll-y" style="margin-top:10px" id="varCategoryWrap"><div class="chart-scroll-inner" id="varCategoryChartInner"><canvas id="varCategoryChart"></canvas></div></div></div>
       <div class="card"><div class="section-title-row"><h3>Gasto diario</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Ritmo de gasto dentro del mes seleccionado.</div></div><div class="desc mobile-info-source">Ritmo de gasto dentro del mes seleccionado.</div><div class="chart-wrap"><canvas id="varDailyChart"></canvas></div></div>
     </div>
     <div class="card" style="margin-bottom:14px"><div class="section-title-row"><h3>Gasto variable por mes</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Total de gastos variables registrados en cada mes.</div></div><div class="desc mobile-info-source">Total de gastos variables registrados en cada mes.</div><div class="chart-wrap sm"><canvas id="varMonthlyChart"></canvas></div></div>
@@ -773,7 +810,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v72.1226</footer>
+    <footer class="app-version" aria-label="Versión de la app">v75.1226</footer>
   </div>
 </div>
 
@@ -996,7 +1033,8 @@ body.dark .app-version{opacity:.58}
       <div class="admin-inline">
         <div class="field"><label id="fixedSpecialMonthLabel">Mes</label><input type="month" id="fixedSpecialMonth"></div>
         <div class="field"><label>Importe ARS</label><input type="number" min="0.01" step="0.01" id="fixedSpecialAmount" placeholder="80000"></div>
-        <button type="button" class="btn primary" id="addFixedSpecialBtn">Agregar / actualizar</button>      </div>
+        <button type="button" class="btn primary" id="addFixedSpecialBtn">Agregar / actualizar</button>
+      </div>
     </div>
 
     <div class="admin-section">
@@ -1252,18 +1290,14 @@ function latestIpcMonth(){
   return months.length?months[months.length-1]:null;
 }
 function setIncomeInflationStatus(){
-  const el=$('#incomeInflationStatus'),txt=$('#incomeInflationStatusText');if(!el||!txt)return;
-  el.classList.remove('ok','loading','error');
-  if(ipcState.loading){el.classList.add('loading');txt.textContent='Actualizando IPC…';return}
+  const ids=[['#incomeInflationStatus','#incomeInflationStatusText'],['#incomeInflationStatusMobile','#incomeInflationStatusTextMobile']];
   const last=latestIpcMonth();
-  if(ipcState.error&&!last){el.classList.add('error');txt.textContent='IPC no disponible';return}
-  if(last){
-    el.classList.add(ipcState.error?'error':'ok');
-    const verified=IPC_OFFICIAL_OVERRIDES[last]!=null?' · oficial INDEC':'';
-    txt.textContent=`IPC hasta ${monthLabel(last)}${verified}${ipcState.error?' · usando caché':''}`;
-    return;
-  }
-  txt.textContent='Sin datos de IPC';
+  const verified=last&&IPC_OFFICIAL_OVERRIDES[last]!=null?' · oficial INDEC':'';
+  let state='',message='Sin datos de IPC';
+  if(ipcState.loading){state='loading';message='Actualizando IPC…'}
+  else if(ipcState.error&&!last){state='error';message='IPC no disponible'}
+  else if(last){state=ipcState.error?'error':'ok';message=`IPC hasta ${monthLabel(last)}${verified}${ipcState.error?' · usando caché':''}`}
+  ids.forEach(([a,b])=>{const el=$(a),txt=$(b);if(!el||!txt)return;el.classList.remove('ok','loading','error');if(state)el.classList.add(state);txt.textContent=message;});
 }
 async function refreshInflationData(force=false){
   if(ipcState.loading)return;
@@ -1495,7 +1529,8 @@ function updateEntry(key,patch){
   }
   saveLocal();refreshDataViews();
 }
-function normalizeCloudState(state){  const x=state&&typeof state==='object'&&!Array.isArray(state)?state:{};
+function normalizeCloudState(state){
+  const x=state&&typeof state==='object'&&!Array.isArray(state)?state:{};
   x.variables=Array.isArray(x.variables)?x.variables:[];
   x.fixed=Array.isArray(x.fixed)?x.fixed:[];
   x.savings=Array.isArray(x.savings)?x.savings:[];
@@ -1729,15 +1764,6 @@ function overviewVisibility(){
 function saveOverviewVisibility(state){
   localStorage.setItem(overviewVisibilityKey,JSON.stringify(state));
 }
-function syncOverviewVisibilityControls(){
-  const state=overviewVisibility();
-  $$('#overviewSeriesControls [data-overview-series]').forEach(input=>{const key=input.dataset.overviewSeries;input.checked=state[key]!==false;input.closest('.overview-series-toggle')?.classList.toggle('off',!input.checked)});
-}
-function setupOverviewVisibilityControls(){
-  const box=$('#overviewSeriesControls');if(!box||box.dataset.bound)return;box.dataset.bound='1';
-  syncOverviewVisibilityControls();
-  box.addEventListener('change',e=>{const input=e.target.closest('[data-overview-series]');if(!input)return;const state=overviewVisibility();state[input.dataset.overviewSeries]=input.checked;saveOverviewVisibility(state);input.closest('.overview-series-toggle')?.classList.toggle('off',!input.checked);renderSummary()});
-}
 
 function renderIncome(){
   setIncomeInflationStatus();
@@ -1800,8 +1826,6 @@ function renderIncome(){
 }
 
 function renderSummary(){
-  setupOverviewVisibilityControls();
-  syncOverviewVisibilityControls();
   const overviewVisible=overviewVisibility();
   const c=BASE.meta.completeness;
   const latestSalaryM=latestSalaryMonth();
@@ -1847,7 +1871,7 @@ function renderSummary(){
     {label:'Gasto fijo',data:rows.map(x=>x.fixed),borderColor:palette[3],backgroundColor:palette[3],tension:.28,spanGaps:true,hidden:overviewVisible.fixed===false},
     {label:'Gasto variable',data:rows.map(x=>x.variable),borderColor:palette[6],backgroundColor:palette[6],tension:.28,spanGaps:true,borderDash:[5,3],hidden:overviewVisible.variable===false},
     {label:'Ahorro neto',data:rows.map(x=>x.savings),borderColor:palette[5],backgroundColor:palette[5],tension:.28,spanGaps:true,hidden:overviewVisible.savings===false}
-  ]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>'$'+Intl.NumberFormat('es-AR',{notation:'compact'}).format(v)}}}}});
+  ]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',onClick:(event,item,legend)=>{const chart=legend.chart,idx=item.datasetIndex,keys=['salary','fixed','variable','savings'];if(idx==null||!keys[idx])return;const visible=chart.isDatasetVisible(idx);chart.setDatasetVisibility(idx,!visible);chart.update();const state=overviewVisibility();state[keys[idx]]=!visible;saveOverviewVisibility(state)}}},scales:{y:{ticks:{callback:v=>'$'+Intl.NumberFormat('es-AR',{notation:'compact'}).format(v)}}}}});
 
   const ratioRows=rows.filter(x=>x.salary && (x.fixed||x.variable));
   makeChart('ratio','#ratioChart',{type:'bar',data:{labels:ratioRows.map(x=>shortMonth(x.month)),datasets:[
@@ -1889,7 +1913,7 @@ function renderSummary(){
   makeChart('topExpenses','#topExpensesChart',{type:'doughnut',data:{labels:topExpenses.map(x=>x.name),datasets:[{data:topExpenses.map(x=>x.amount),backgroundColor:topExpenses.map((_,i)=>topExpenseColors[i%topExpenseColors.length]),borderColor:document.body.classList.contains('dark')?'#151d1a':'#ffffff',borderWidth:2,hoverOffset:7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>items.length?topExpenses[items[0].dataIndex]?.name||'':'',label:ctx=>{const row=topExpenses[ctx.dataIndex];if(!row)return money(ctx.raw);return `${row.type}: ${money(ctx.raw)}`;}}}}}});
 
   $('#summaryTable').innerHTML='<thead><tr><th>Mes</th><th>Sueldo</th><th>Fijos</th><th>Variables</th><th>Ahorro neto</th><th>TC USD</th><th>Disponible*</th></tr></thead><tbody>'+ 
-    rows.map(x=>{const disp=x.salary!=null ? x.salary-(x.fixed||0)-(x.variable||0):null;const changed=local.fxOverrides[x.month]!=null;return `<tr><td>${monthLabel(x.month)} ${x.variableEstimated?'<span class="pill warn">Variable estimado</span>':''}</td><td class="num">${money(x.salary)} ${local.salaryOverrides[x.month]!=null?'<span class="pill green">Editado</span>':''}</td><td class="num">${money(x.fixed)}</td><td class="num">${money(x.variable)}</td><td class="num ${x.savings<0?'bad':'good'}">${money(x.savings)}</td><td class="num">${x.fx?nf.format(x.fx):'—'} ${changed?'<span class="pill green">Editado</span>':''}</td><td class="num">${money(disp)}</td></tr>`}).join('')+
+    rows.map(x=>{const disp=x.salary!=null ? x.salary-(x.fixed||0)-(x.variable||0):null;return `<tr><td>${monthLabel(x.month)}</td><td class="num">${money(x.salary)} </td><td class="num">${money(x.fixed)}</td><td class="num">${money(x.variable)}</td><td class="num ${x.savings<0?'bad':'good'}">${money(x.savings)}</td><td class="num">${x.fx?nf.format(x.fx):'—'} </td><td class="num">${money(disp)}</td></tr>`}).join('')+
     '</tbody><tfoot><tr><td colspan="7" class="muted" style="padding:12px">* Disponible = sueldo - gastos fijos - gastos variables. No descuenta el ahorro como gasto.</td></tr></tfoot>';
 }
 
@@ -1994,6 +2018,7 @@ function renderFixed(){
     ['Suscripciones',money(subs.reduce((s,x)=>s+Number(x.amount||0)*(x.currency==='USD'?fxFor(m):1),0)),`${subs.length} activas`],
     ['Compromisos activos',String(rows.length),`TC ${nf.format(fxFor(m))} ARS/USD`]
   ].map(k=>`<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');
+
   const histBase=BASE.fixedTotals.map(x=>({m:ym(x.month),v:adjustedFixedTotal(ym(x.month)),type:'Real'}));
   const lastBaseHistMonth=histBase.length?histBase[histBase.length-1].m:null;
   const now=new Date();
@@ -2147,6 +2172,22 @@ function renderVariables(){
   ].map(k=>`<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');
 
   const catSorted=Object.entries(cat).sort((a,b)=>b[1]-a[1]);
+  const mobileCategoryBox=$('#varCategoryMobile');
+  if(mobileCategoryBox){
+    const maxCategory=catSorted[0]?.[1]||1;
+    const shortCategoryMoney=n=>n>=1000000?'$ '+nf.format(n/1000000)+' M':n>=1000?'$ '+nf.format(n/1000)+' mil':money(n);
+    mobileCategoryBox.innerHTML=catSorted.length?catSorted.map(([name,amount],i)=>{
+      const pct=Math.max(2,Math.min(100,Number(amount)/maxCategory*100));
+      const selected=cs.value===name;
+      return `<button type="button" class="mobile-category-item${selected?' selected':''}" data-mobile-category="${escHtml(name)}" aria-pressed="${selected}" title="${escHtml(name)}: ${escHtml(money(amount))}"><span class="mobile-category-heading"><span class="mobile-category-name"><span class="mobile-category-rank">${String(i+1).padStart(2,'0')}</span><span class="mobile-category-text">${escHtml(name)}</span></span><span class="mobile-category-amount">${shortCategoryMoney(Number(amount))}</span></span><span class="mobile-category-track"><span class="mobile-category-fill" style="width:${pct.toFixed(2)}%"></span></span></button>`;
+    }).join(''):'<div class="mobile-category-empty">No hay gastos por categoría con estos filtros.</div>';
+    if(!mobileCategoryBox.dataset.bound){mobileCategoryBox.dataset.bound='1';mobileCategoryBox.addEventListener('click',e=>{
+      const button=e.target.closest('[data-mobile-category]');if(!button)return;
+      const category=button.getAttribute('data-mobile-category');
+      $('#varCategory').value=$('#varCategory').value===category?'':category;
+      renderVariables();
+    });}
+  }
   const catCanvas=$('#varCategoryChart');
   const catWrap=$('#varCategoryWrap');
   const catInner=$('#varCategoryChartInner');
@@ -2493,7 +2534,8 @@ async function fetchYahooFallback(symbol){
   const price=Number(meta.regularMarketPrice??last),previousClose=Number(meta.previousClose??meta.chartPreviousClose);
   return {symbol,price:Number.isFinite(price)?price:null,previousClose:Number.isFinite(previousClose)?previousClose:null,currency:meta.currency||'',exchange:meta.exchangeName||meta.fullExchangeName||'',marketState:meta.marketState||'',time:meta.regularMarketTime||null,changePercent:Number.isFinite(previousClose)&&previousClose!==0&&Number.isFinite(price)?(price-previousClose)/previousClose*100:null};
 }
-async function loadYahooQuotes(symbols){  try{
+async function loadYahooQuotes(symbols){
+  try{
     const r=await fetch(`/api/yahoo?symbols=${encodeURIComponent(symbols.join(','))}`,{cache:'no-store'});
     if(r.ok){const j=await r.json();if(Array.isArray(j.quotes))return j.quotes}
   }catch(_){ }
@@ -2992,7 +3034,8 @@ function refreshVisiblePage(){
   if(active==='tarjetas') renderCards();
   if(active==='ingresos') renderIncome();
   if(active==='ahorros') renderSavings();
-  if(active==='regalos') renderGifts();}
+  if(active==='regalos') renderGifts();
+}
 function setupTheme(){
   const saved = localStorage.getItem('mateo_gastos_theme');
   const preferred = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -3192,6 +3235,8 @@ const MOBILE_TAB_TITLES={
 function updateAppTitle(tabName){
   const title=$('#appTitle');if(!title)return;
   title.textContent=isMobileDashboard()?(MOBILE_TAB_TITLES[tabName]||'Mis Gastos'):'Mis Gastos';
+  $('#incomeInfoMobileBtn')?.classList.toggle('visible',isMobileDashboard()&&tabName==='ingresos');
+  if(tabName!=='ingresos'){$('#incomeInfoMobilePop')?.classList.remove('show');$('#incomeInfoMobileBtn')?.setAttribute('aria-expanded','false')}
 }
 function activateDashboardTab(name){
   $$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
@@ -3326,6 +3371,13 @@ function addMobileInfoTrigger(container,heading,source){
   row.appendChild(pop);
 
 }
+function setupIncomeMobileInfo(){
+  const btn=$('#incomeInfoMobileBtn'),pop=$('#incomeInfoMobilePop');if(!btn||!pop)return;
+  btn.addEventListener('click',e=>{e.stopPropagation();
+    $$('.mobile-info-popover.show').forEach(x=>{if(x!==pop)x.classList.remove('show')});
+    const open=pop.classList.toggle('show');btn.setAttribute('aria-expanded',String(open));
+  });
+}
 function setupMobileInfoLegends(){
   const bind=()=>{
     [
@@ -3405,7 +3457,7 @@ function setupModal(){
     const blob=new Blob([JSON.stringify(local,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo_mis_gastos.json';a.click();URL.revokeObjectURL(a.href);
   });
 }
-setTabs(); setupTheme(); setupAdmin(); setupCardBilling(); setupModal(); setupSavingModal(); setupGiftModal(); setupSavingsTableInteractions(); setupMarketTracking(); setupChangeManager(); setupAdminBackupButtons(); setupMobileInfoLegends(); setupMarketScrollSeparation(); setupMobileExperience(); if(isMobileDashboard())renderVariables(); else renderSummary(); refreshInflationData(); fetchFxData(); setupCloud();
+setTabs(); setupTheme(); setupAdmin(); setupCardBilling(); setupModal(); setupSavingModal(); setupGiftModal(); setupSavingsTableInteractions(); setupMarketTracking(); setupChangeManager(); setupAdminBackupButtons(); setupMobileInfoLegends(); setupIncomeMobileInfo(); setupMarketScrollSeparation(); setupMobileExperience(); if(isMobileDashboard())renderVariables(); else renderSummary(); refreshInflationData(); fetchFxData(); setupCloud();
 </script>
 </body>
 </html>
