@@ -64,6 +64,26 @@ button,input,select{font:inherit}
 .income-source strong{color:var(--text)}
 .income-status{display:inline-flex;align-items:center;gap:6px}.income-status-dot{width:7px;height:7px;border-radius:50%;background:#9ca6a1}.income-status.ok .income-status-dot{background:var(--accent)}.income-status.loading .income-status-dot{background:#d3a13e}.income-status.error .income-status-dot{background:var(--danger)}
 .income-table-note{font-size:11px;color:var(--muted)}
+.section-hero{margin-bottom:14px}
+.hero-panel{position:relative;overflow:hidden;padding:20px 20px 18px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,var(--panel)) 0%,var(--panel) 58%,color-mix(in srgb,var(--accent2) 74%,var(--panel)) 100%);box-shadow:0 14px 28px rgba(0,0,0,.14)}
+.hero-panel:before,.hero-panel:after{content:"";position:absolute;border-radius:999px;pointer-events:none}
+.hero-panel:before{width:190px;height:190px;right:-60px;top:-100px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.hero-panel:after{width:140px;height:140px;left:-44px;bottom:-85px;background:color-mix(in srgb,var(--accent2) 82%,transparent)}
+.hero-overline{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.hero-primary{position:relative;z-index:1;margin-top:8px;font-size:42px;line-height:1.02;font-weight:900;letter-spacing:-1.2px;color:var(--text)}
+.hero-secondary{position:relative;z-index:1;margin-top:7px;font-size:16px;font-weight:700;color:color-mix(in srgb,var(--text) 82%,var(--muted))}
+.hero-tertiary{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px 14px;margin-top:14px;padding-top:13px;border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+.hero-detail{min-width:0}
+.hero-detail-label{display:block;font-size:11px;color:var(--muted);line-height:1.2}
+.hero-detail-value{display:block;margin-top:3px;font-size:13px;font-weight:800;color:var(--text);line-height:1.25}
+.hero-detail-sub{display:block;margin-top:2px;font-size:10px;color:var(--muted);line-height:1.2}
+.hero-panel.compact .hero-primary{font-size:38px}
+.hero-panel.compact .hero-secondary{font-size:14px}
+#varMobileHero .hero-overline{text-transform:none;letter-spacing:.1px;font-size:13px;font-weight:740;color:color-mix(in srgb,var(--text) 78%,var(--muted))}
+.hero-panel.compact .hero-tertiary{display:none}
+#ingresos .income-mobile-hero{display:block!important;margin:0 0 14px}
+#ingresos #incomeKpis,#ahorros #savingKpis,#fijos #fixedKpis,#variables #varKpis{display:none!important}
+#variables .mobile-var-total-hero{display:none}
 @media(max-width:700px){.top-expenses-head{align-items:center}.top-expenses-month{min-width:132px}.top-expenses-layout{grid-template-columns:1fr;gap:8px}.top-expenses-chart{height:235px}.top-expenses-legend{grid-template-columns:1fr 1fr;max-height:none}.top-expenses-legend-item{font-size:11px}}.chart-wrap.scroll-y{height:310px;overflow-y:auto;overflow-x:hidden;padding-right:4px}.chart-wrap.scroll-y .chart-scroll-inner{position:relative;min-height:310px}.chart-wrap.scroll-y canvas{display:block}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:end}.field{display:flex;flex-direction:column;gap:6px;min-width:160px}.field label{font-size:11px;color:var(--muted);font-weight:700}
 select,input{border:1px solid var(--border);border-radius:10px;background:white;padding:9px 10px;color:var(--text);min-height:40px}
@@ -233,6 +253,22 @@ body.dark .cloud-migration-banner{background:#2d260f;color:#f1d58f;border-color:
 body.dark .app-version{opacity:.58}
 .app-footer-tools{margin:28px 0 8px;text-align:center;display:grid;gap:4px;justify-items:center}.app-footer-tools .app-version{margin:0}.app-change-link{border:0;background:transparent;color:var(--muted);font-size:11px;letter-spacing:.2px;opacity:.72;cursor:pointer;padding:2px 5px}.app-change-link:hover{color:var(--accent);opacity:1}.change-list{display:grid;gap:8px}.change-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}.change-item input{width:100%;min-width:0}.change-actions{display:flex;gap:6px}.change-empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}
 
+/* Ingresos: misma jerarquía visual de la tarjeta móvil, con composición amplia en escritorio */
+#ingresos .income-mobile-hero{display:block!important;margin:0 0 16px}
+.income-mobile-hero-card{position:relative;overflow:hidden;padding:24px 26px 22px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 17%,var(--panel)) 0%,var(--panel) 60%,color-mix(in srgb,var(--accent2) 75%,var(--panel)) 100%);box-shadow:0 14px 28px rgba(0,0,0,.16)}
+.income-mobile-hero-card:before,.income-mobile-hero-card:after{content:"";position:absolute;border-radius:999px;pointer-events:none}
+.income-mobile-hero-card:before{width:225px;height:225px;right:-60px;top:-105px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.income-mobile-hero-card:after{width:150px;height:150px;left:-45px;bottom:-95px;background:color-mix(in srgb,var(--accent2) 80%,transparent)}
+.income-mobile-hero-label{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.income-mobile-hero-value{position:relative;z-index:1;margin-top:9px;font-size:43px;line-height:1.06;font-weight:900;letter-spacing:-1.3px;color:var(--text);font-variant-numeric:tabular-nums}
+.income-mobile-hero-sub{position:relative;z-index:1;margin-top:6px;font-size:13px;color:var(--muted)}
+.income-mobile-hero-details{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px;margin-top:20px;padding-top:17px;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+.income-mobile-hero-detail{min-width:0;display:flex;flex-direction:column;gap:3px}
+.income-mobile-hero-detail .meta-label{font-size:12px;color:var(--muted);line-height:1.3}
+.income-mobile-hero-detail .meta-value{font-size:17px;font-weight:800;color:var(--text);line-height:1.3;font-variant-numeric:tabular-nums}
+.income-mobile-hero-detail .meta-sub{display:block;margin-top:3px;font-size:11px;font-weight:550;color:var(--muted)}
+@media(min-width:701px) and (max-width:950px){.income-mobile-hero-details{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* Mobile app experience — desktop remains unchanged */
 .mobile-only{display:none!important}
 @media(max-width:700px){
@@ -269,10 +305,17 @@ body.dark .app-version{opacity:.58}
   .tab[data-tab="resumen"]{order:1}.tab[data-tab="variables"]{order:2}.tab[data-tab="fijos"]{order:3}.tab[data-tab="ingresos"]{order:4}.tab[data-tab="ahorros"]{order:5}.tab[data-tab="tarjetas"]{order:6}.tab[data-tab="regalos"]{order:7}
   body.mobile-flow-open .tabs,body:has(.modal-backdrop.show) .tabs,body:has(.mobile-sheet-backdrop.show) .tabs{opacity:0;pointer-events:none}
   #resumen .notice{display:none!important}
-  #resumen .status-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-  #resumen .status-row .chip{display:flex;align-items:center;min-height:43px;padding:9px 11px;white-space:normal;line-height:1.25}
+  #resumen .status-row{display:none!important}
+
 
   #variables.active{display:flex;flex-direction:column}
+  .hero-panel{padding:18px 16px 16px;border-radius:18px}
+  .hero-primary{font-size:34px}
+  .hero-secondary{font-size:14px}
+  .hero-tertiary{grid-template-columns:1fr 1fr;gap:8px 12px}
+  .hero-detail-value{font-size:12px}
+  #variables .desktop-var-hero{display:none!important}
+  #variables .mobile-var-total-hero{display:block!important;order:3}
   #variables .mobile-var-head{display:flex!important;align-items:center;justify-content:space-between;gap:10px;order:1;margin-bottom:10px}
   #variables .mobile-var-head h2{margin:0;font-size:21px;letter-spacing:-.25px}
   #variables .mobile-filter-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 12px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
@@ -281,7 +324,7 @@ body.dark .app-version{opacity:.58}
   #variables .controls .field{min-width:0;width:100%}
   #variables .controls .field:last-child{grid-column:1/-1}
   #variables .mobile-filter-actions{display:flex!important;grid-column:1/-1;gap:8px;justify-content:flex-end}
-  #variables .mobile-recent-card{display:block!important;order:3;background:var(--panel);border:1px solid var(--border);border-radius:16px;margin-bottom:13px;overflow:hidden;box-shadow:var(--shadow)}
+  #variables .mobile-recent-card{display:block!important;order:4;background:var(--panel);border:1px solid var(--border);border-radius:16px;margin-bottom:13px;overflow:hidden;box-shadow:var(--shadow)}
   .mobile-recent-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--panel2) 78%,var(--panel))}
   .mobile-recent-head h3{margin:0;font-size:15px}.mobile-recent-head span{font-size:11px;color:var(--muted)}
   .mobile-movement-list{display:grid}
@@ -301,6 +344,22 @@ body.dark .app-version{opacity:.58}
   #variables > .table-card{display:none!important}
   #variables .chart-wrap{height:245px}
   #variables .grid2{display:grid;grid-template-columns:1fr;gap:12px}
+
+  #ingresos #incomeKpis{display:none!important}
+  #ingresos .income-page-head{margin-bottom:12px}
+  .income-mobile-hero{display:block!important;margin:0 0 14px}
+  .income-mobile-hero-card{position:relative;overflow:hidden;padding:18px 16px 15px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 20%,var(--panel)) 0%,var(--panel) 58%,color-mix(in srgb,var(--accent2) 75%,var(--panel)) 100%);box-shadow:0 14px 28px rgba(0,0,0,.18)}
+  .income-mobile-hero-card:before,.income-mobile-hero-card:after{content:"";position:absolute;border-radius:999px;pointer-events:none}
+  .income-mobile-hero-card:before{width:150px;height:150px;right:-46px;top:-82px;background:color-mix(in srgb,var(--accent) 15%,transparent)}
+  .income-mobile-hero-card:after{width:118px;height:118px;left:-34px;bottom:-68px;background:color-mix(in srgb,var(--accent2) 82%,transparent)}
+  .income-mobile-hero-label{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+  .income-mobile-hero-value{position:relative;z-index:1;margin-top:8px;font-size:38px;line-height:1.02;font-weight:900;letter-spacing:-1.15px;color:var(--text)}
+  .income-mobile-hero-sub{position:relative;z-index:1;margin-top:6px;font-size:12px;color:var(--muted)}
+  .income-mobile-hero-details{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+  .income-mobile-hero-detail{display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:14px}
+  .income-mobile-hero-detail .meta-label{font-size:11px;color:var(--muted);line-height:1.2}
+  .income-mobile-hero-detail .meta-value{font-size:13px;font-weight:800;color:var(--text);text-align:right;line-height:1.2}
+  .income-mobile-hero-detail .meta-sub{display:block;margin-top:2px;font-size:10px;font-weight:600;color:var(--muted)}
 
   .mobile-fab{display:flex!important;align-items:center;justify-content:center;position:fixed;right:28px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:55;width:88px;height:88px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-weight:300;line-height:1;box-shadow:0 14px 38px rgba(0,0,0,.38);cursor:pointer;padding:0}
   .mobile-fab span{display:block;font-size:64px;line-height:1;transform:translateY(-3px)}
@@ -438,8 +497,7 @@ body.dark .app-version{opacity:.58}
 }
 @media(max-width:370px){
   #ahorros .saving-market-head{grid-template-columns:1fr;gap:7px}
-  #ahorros .saving-market-actions{display:flex;flex-direction:row;align-items:center;justify-self:end;gap:8px}
-}
+  #ahorros .saving-market-actions{display:flex;flex-direction:row;align-items:center;justify-self:end;gap:8px}}
 
 
 /* v71: navegación de controles más compacta para títulos de gráficas en móvil. */
@@ -671,6 +729,7 @@ body.dark .app-version{opacity:.58}
       </div>
       <div class="actions" style="justify-content:flex-end"><button class="btn primary" id="addSalaryBtn">+ Agregar ingreso</button></div>
     </div>
+    <div class="income-mobile-hero mobile-only" id="incomeMobileHero"></div>
     <div class="grid-kpi" id="incomeKpis"></div>
     <div class="grid2">
       <div class="card"><div class="section-title-row"><h3>Evolución del sueldo</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Sueldo nominal mes a mes.</div></div><div class="desc mobile-info-source">Sueldo nominal mes a mes.</div><div class="chart-wrap"><canvas id="incomeSalaryChart"></canvas></div></div>
@@ -684,6 +743,7 @@ body.dark .app-version{opacity:.58}
     <div class="controls">
       <div class="field"><label>Mes</label><select id="fixedMonth"></select></div>
     </div>
+    <div class="section-hero" id="fixedHero"></div>
     <div class="grid-kpi" id="fixedKpis"></div>
     <div class="grid2">
       <div class="card"><div class="section-title-row"><h3>Evolución de gastos fijos</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Histórico cerrado + mes actual/sin cierre + compromisos futuros.</div></div><div class="desc mobile-info-source">Histórico cerrado + mes actual/sin cierre + compromisos futuros.</div><div class="chart-wrap"><canvas id="fixedEvolution"></canvas></div></div>
@@ -729,11 +789,13 @@ body.dark .app-version{opacity:.58}
       <div class="field"><label>Buscar</label><input id="varSearch" placeholder="Ej. Rappi, nafta..."></div>
       <div class="mobile-filter-actions mobile-only"><button type="button" class="btn" id="mobileClearVarFilters">Limpiar</button><button type="button" class="btn primary" id="mobileApplyVarFilters">Aplicar</button></div>
     </div>
+    <div class="section-hero mobile-var-total-hero mobile-only" id="varMobileHero"></div>
     <div class="mobile-recent-card mobile-only">
       <div class="mobile-recent-head"><div><h3>Últimos movimientos</h3><span id="mobileRecentSubtitle"></span></div><span id="mobileRecentCount"></span></div>
       <div class="mobile-movement-list" id="mobileRecentMovements"></div>
       <div class="mobile-recent-footer"><button type="button" id="mobileViewAllMovements">Ver todos los movimientos</button></div>
     </div>
+    <div class="section-hero desktop-var-hero" id="varDesktopHero"></div>
     <div class="grid-kpi" id="varKpis"></div>
     <div class="grid2">
       <div class="card"><h3>Gasto por categoría</h3><div class="mobile-category-bars" id="varCategoryMobile" aria-label="Gasto por categoría, tocá una barra para filtrar"></div><div class="chart-wrap scroll-y" style="margin-top:10px" id="varCategoryWrap"><div class="chart-scroll-inner" id="varCategoryChartInner"><canvas id="varCategoryChart"></canvas></div></div></div>
@@ -763,6 +825,7 @@ body.dark .app-version{opacity:.58}
     <div class="actions" style="justify-content:flex-end;margin-bottom:14px">
       <button class="btn primary" id="portfolioConfigBtn">⚙ Configuración de cartera</button>
     </div>
+    <div class="section-hero" id="savingHero"></div>
     <div class="grid-kpi" id="savingKpis"></div>
     <div class="card saving-market-card">
       <div class="saving-market-head">
@@ -810,7 +873,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v75.1226</footer>
+    <footer class="app-version" aria-label="Versión de la app">v78.1226</footer>
   </div>
 </div>
 
@@ -933,8 +996,7 @@ body.dark .app-version{opacity:.58}
 <div class="modal-backdrop" id="marketConfigModal">
   <div class="modal wide">
     <div class="modal-head"><div><h2>Configuración de cartera</h2><div class="small">Acciones, ETFs y CEDEARs usan ticker Yahoo. Para fondos/letras podés cargar manualmente el valor total actual de la posición.</div></div><button class="close" id="closeMarketConfig">×</button></div>
-    <div class="market-config-list" id="marketConfigList"></div>
-    <div class="form-actions"><button type="button" class="btn" id="cancelMarketConfig">Cancelar</button><button type="button" class="btn primary" id="saveMarketConfig">Guardar y actualizar</button></div>
+    <div class="market-config-list" id="marketConfigList"></div>    <div class="form-actions"><button type="button" class="btn" id="cancelMarketConfig">Cancelar</button><button type="button" class="btn primary" id="saveMarketConfig">Guardar y actualizar</button></div>
   </div>
 </div>
 
@@ -1433,8 +1495,7 @@ function deleteVariableCategory(name){
   const value=String(name||'').trim();if(!value)return;
   const usage=allVariables().filter(x=>x.category===value).length;
   const msg=usage?`¿Quitar “${value}” de las categorías disponibles?\n\nHay ${usage} movimiento${usage===1?'':'s'} histórico${usage===1?'':'s'} con esta categoría. No se borrarán ni cambiarán.`:`¿Eliminar la categoría “${value}”?`;
-  if(!confirm(msg))return;
-  local.variableCategories=(local.variableCategories||[]).filter(x=>x!==value);saveLocal();syncVariableCategoryInputs();syncVariableCategoryFilter();renderAdmin();refreshDataViews();
+  if(!confirm(msg))return;  local.variableCategories=(local.variableCategories||[]).filter(x=>x!==value);saveLocal();syncVariableCategoryInputs();syncVariableCategoryFilter();renderAdmin();refreshDataViews();
 }
 
 function resolvePaymentMethod(payment){
@@ -1765,11 +1826,49 @@ function saveOverviewVisibility(state){
   localStorage.setItem(overviewVisibilityKey,JSON.stringify(state));
 }
 
+
+function animateValueFormatted(el,target,formatter,duration=900){
+  if(!el)return;
+  const value=Number(target||0);
+  if(!Number.isFinite(value)){
+    el.textContent='—';
+    return;
+  }
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){
+    el.textContent=formatter(value);
+    return;
+  }
+  cancelAnimationFrame(el._countRaf||0);
+  const start=performance.now();
+  const ease=t=>1-Math.pow(1-t,3);
+  const step=(now)=>{
+    const progress=Math.min(1,(now-start)/duration);
+    const current=value*ease(progress);
+    el.textContent=formatter(current);
+    if(progress<1){
+      el._countRaf=requestAnimationFrame(step);
+    }else{
+      el.textContent=formatter(value);
+    }
+  };
+  el._countRaf=requestAnimationFrame(step);
+}
+function animateCountMoney(el,target,duration=900){
+  animateValueFormatted(el,target,v=>money(v),duration);
+}
+function animateCountCurrency(el,target,currency='ARS',duration=900){
+  animateValueFormatted(el,target,v=>money(v,currency),duration);
+}
+function heroDetail(label,value,sub=''){
+  return `<div class="hero-detail"><span class="hero-detail-label">${label}</span><span class="hero-detail-value">${value}</span>${sub?`<span class="hero-detail-sub">${sub}</span>`:''}</div>`;
+}
+
 function renderIncome(){
   setIncomeInflationStatus();
   const months=salaryMonths();
-  const kpi=$('#incomeKpis'),table=$('#incomeTable');
-  if(!months.length){if(kpi)kpi.innerHTML='<div class="empty">No hay sueldos cargados.</div>';if(table)table.innerHTML='';return}
+  const kpi=$('#incomeKpis'),table=$('#incomeTable'),mobileHero=$('#incomeMobileHero');
+  if(!months.length){if(kpi)kpi.innerHTML='<div class="empty">No hay sueldos cargados.</div>';if(mobileHero)mobileHero.innerHTML='<div class="income-mobile-hero-card"><div class="income-mobile-hero-label">Ingreso total</div><div class="income-mobile-hero-value">$ 0</div><div class="income-mobile-hero-sub">Sin ingresos cargados</div></div>';if(table)table.innerHTML='';return}
   const inflation=ipcInflationMap(),indexes=ipcIndexMap();
   const rows=months.map((m,i)=>{
     const salary=Number(salaryFor(m)||0),prev=i?Number(salaryFor(months[i-1])||0):null;
@@ -1788,13 +1887,31 @@ function renderIncome(){
   const latestReal=[...rows].reverse().find(r=>r.realVsBase!=null);
   const currentIncomeMonth=[...new Set([...months,...extraIncomeMonths()])].sort().reverse()[0]||last.month;
   const currentExtra=extraIncomeTotalFor(currentIncomeMonth);
+  const currentSalaryTotal=Number(salaryFor(currentIncomeMonth)||0);
+  const currentIncomeTotal=currentSalaryTotal+currentExtra;
   if(kpi)kpi.innerHTML=[
     ['Último sueldo',money(last.salary),monthLabel(last.month)],
     ['Otros ingresos',money(currentExtra),monthLabel(currentIncomeMonth)],
-    ['Ingreso total',money((salaryFor(currentIncomeMonth)||0)+currentExtra),monthLabel(currentIncomeMonth)],
+    ['Ingreso total',money(currentIncomeTotal),monthLabel(currentIncomeMonth)],
     ['Último IPC publicado',lastInf==null?'—':`${nf.format(lastInf)}%`,lastIpcM?monthLabel(lastIpcM):'Pendiente'],
     ['Poder adquisitivo',latestReal==null?'—':`${latestReal.realVsBase>=0?'+':''}${nf.format(latestReal.realVsBase)}%`,baseRow?`vs ${monthLabel(baseRow.month)}`:'Sin base IPC']
   ].map(x=>`<div class="kpi"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><div class="sub">${x[2]}</div></div>`).join('');
+  if(mobileHero){
+    const ipcValue=lastInf==null?'—':`${nf.format(lastInf)}%`;
+    const powerValue=latestReal==null?'—':`${latestReal.realVsBase>=0?'+':''}${nf.format(latestReal.realVsBase)}%`;
+    mobileHero.innerHTML=`<div class="income-mobile-hero-card">
+      <div class="income-mobile-hero-label">Ingreso total</div>
+      <div class="income-mobile-hero-value" id="incomeMobileHeroValue">$ 0</div>
+      <div class="income-mobile-hero-sub">${monthLabel(currentIncomeMonth)}</div>
+      <div class="income-mobile-hero-details">
+        <div class="income-mobile-hero-detail"><div class="meta-label">Último sueldo</div><div class="meta-value">${money(last.salary)}<span class="meta-sub">${monthLabel(last.month)}</span></div></div>
+        <div class="income-mobile-hero-detail"><div class="meta-label">Otros ingresos</div><div class="meta-value">${money(currentExtra)}<span class="meta-sub">${monthLabel(currentIncomeMonth)}</span></div></div>
+        <div class="income-mobile-hero-detail"><div class="meta-label">Último IPC</div><div class="meta-value">${ipcValue}<span class="meta-sub">${lastIpcM?monthLabel(lastIpcM):'Pendiente'}</span></div></div>
+        <div class="income-mobile-hero-detail"><div class="meta-label">Poder adquisitivo</div><div class="meta-value">${powerValue}<span class="meta-sub">${baseRow?`vs ${monthLabel(baseRow.month)}`:'Sin base IPC'}</span></div></div>
+      </div>
+    </div>`;
+    animateCountMoney($('#incomeMobileHeroValue'),currentIncomeTotal,950);
+  }
 
   makeChart('incomeSalary','#incomeSalaryChart',{type:'line',data:{labels:rows.map(r=>shortMonth(r.month)),datasets:[{label:'Sueldo',data:rows.map(r=>r.salary),borderColor:palette[0],backgroundColor:palette[0],tension:.25,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>money(ctx.raw),afterLabel:ctx=>{const r=rows[ctx.dataIndex];if(!r||r.raise==null)return 'Sin mes anterior para comparar';const sign=r.raise>0?'↑ ':r.raise<0?'↓ ':'';return `${sign}${r.raise>=0?'+':''}${nf.format(r.raise)}% vs mes anterior`}}}},scales:{y:{beginAtZero:false,ticks:{callback:v=>'$'+Intl.NumberFormat('es-AR',{notation:'compact'}).format(v)}}}}});
 
@@ -1878,7 +1995,6 @@ function renderSummary(){
     {label:'Fijos / sueldo',data:ratioRows.map(x=>x.fixed?x.fixed/x.salary*100:null),backgroundColor:palette[3]},
     {label:'Variables / sueldo',data:ratioRows.map(x=>x.variable?x.variable/x.salary*100:null),backgroundColor:palette[6]}
   ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}}}}});
-
   const mixRows=rows.filter(x=>x.fixed||x.variable);
   makeChart('mix','#mixChart',{type:'bar',data:{labels:mixRows.map(x=>shortMonth(x.month)),datasets:[
     {label:'Gasto fijo',data:mixRows.map(x=>x.fixed||0),backgroundColor:palette[3],stack:'g'},
@@ -2012,10 +2128,27 @@ function renderFixed(){
   const m=select.value||currentMonthKey(); const rows=fixedRowsFor(m);
   const total=rows.reduce((s,x)=>s+Number(x.amount||0)*(x.currency==='USD'?fxFor(m):1),0);
   const cuotaRows=rows.filter(x=>x.category==='Cuotas'); const subs=rows.filter(x=>x.category==='Suscripción');
+  const cuotaTotal=cuotaRows.reduce((s,x)=>s+Number(x.amount||0),0);
+  const subsTotal=subs.reduce((s,x)=>s+Number(x.amount||0)*(x.currency==='USD'?fxFor(m):1),0);
+  const fixedHero=$('#fixedHero');
+  if(fixedHero){
+    fixedHero.innerHTML=`<div class="hero-panel">
+      <div class="hero-overline">Gastos fijos</div>
+      <div class="hero-primary" id="fixedHeroValue">$ 0</div>
+      <div class="hero-secondary">${monthLabel(m)}</div>
+      <div class="hero-tertiary">
+        ${heroDetail('Cuotas activas',money(cuotaTotal),`${cuotaRows.length} compromiso${cuotaRows.length===1?'':'s'}`)}
+        ${heroDetail('Suscripciones',money(subsTotal),`${subs.length} activa${subs.length===1?'':'s'}`)}
+        ${heroDetail('Compromisos activos',String(rows.length),`TC ${nf.format(fxFor(m))} ARS/USD`)}
+        ${heroDetail('HB20',money(rows.filter(x=>['Seguro','Patente'].includes(x.category)).reduce((sum,r)=>sum+Number(r.amount||0)*(r.currency==='USD'?fxFor(m):1),0)),'Seguro + patente')}
+      </div>
+    </div>`;
+    animateCountMoney($('#fixedHeroValue'),total,900);
+  }
   $('#fixedKpis').innerHTML=[
     ['Total visible del mes',money(total),monthLabel(m)],
-    ['Cuotas activas',money(cuotaRows.reduce((s,x)=>s+Number(x.amount||0),0)),`${cuotaRows.length} compromisos`],
-    ['Suscripciones',money(subs.reduce((s,x)=>s+Number(x.amount||0)*(x.currency==='USD'?fxFor(m):1),0)),`${subs.length} activas`],
+    ['Cuotas activas',money(cuotaTotal),`${cuotaRows.length} compromisos`],
+    ['Suscripciones',money(subsTotal),`${subs.length} activas`],
     ['Compromisos activos',String(rows.length),`TC ${nf.format(fxFor(m))} ARS/USD`]
   ].map(k=>`<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');
 
@@ -2164,6 +2297,29 @@ function renderVariables(){
   const rows=vars.filter(x=>ym(x.date)===m && (!c||x.category===c)&&(!p||x.payment===p)&&(!q||x.name.toLowerCase().includes(q)));
   const total=rows.reduce((s,x)=>s+arsValue(x),0), avg=rows.length?total/rows.length:0;
   const cat=groupSum(rows,x=>x.category,arsValue); const top=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0];
+  const varDesktopHero=$('#varDesktopHero');
+  if(varDesktopHero){
+    varDesktopHero.innerHTML=`<div class="hero-panel">
+      <div class="hero-overline">Gastos variables</div>
+      <div class="hero-primary" id="varHeroDesktopValue">$ 0</div>
+      <div class="hero-secondary">${m?monthLabel(m):'Sin datos'}</div>
+      <div class="hero-tertiary">
+        ${heroDetail('Cantidad',String(rows.length),'movimientos filtrados')}
+        ${heroDetail('Ticket promedio',money(avg),'por movimiento')}
+        ${heroDetail('Top categoría',top?.[0]||'—',top?money(top[1]):'Sin datos')}
+        ${heroDetail('Medio activo',p||'Todos',c?`Categoría: ${c}`:(q?`Búsqueda: ${q}`:'Sin filtros extra'))}
+      </div>
+    </div>`;
+    animateCountMoney($('#varHeroDesktopValue'),total,900);
+  }
+  const varMobileHero=$('#varMobileHero');
+  if(varMobileHero){
+    varMobileHero.innerHTML=`<div class="hero-panel compact">
+      <div class="hero-overline">${m?monthLabel(m):'Sin datos'}</div>
+      <div class="hero-primary" id="varHeroMobileValue">$ 0</div>
+    </div>`;
+    animateCountMoney($('#varHeroMobileValue'),total,850);
+  }
   $('#varKpis').innerHTML=[
     ['Total filtrado',money(total),m?monthLabel(m):'Sin datos'],
     ['Cantidad',String(rows.length),'movimientos'],
@@ -2337,8 +2493,7 @@ function cardCycleFor(payment,m){
   }
   if(!dueDate){
     const prior=latestPriorCardCycle(payment,m,'dueDate');
-    if(prior?.dueDate){
-      const offset=monthDistance(prior.month,ym(prior.dueDate)),targetDueMonth=addMonthsKey(m,offset),day=Number(prior.dueDate.slice(-2));
+    if(prior?.dueDate){      const offset=monthDistance(prior.month,ym(prior.dueDate)),targetDueMonth=addMonthsKey(m,offset),day=Number(prior.dueDate.slice(-2));
       dueDate=dateWithDay(targetDueMonth,day);estimatedDue=prior.month!==m;
     }
   }
@@ -2597,9 +2752,25 @@ function renderSavings(){
   const latestRate=latestFxValue();
   const contributions=rows.filter(x=>Number(x.amount)>0).reduce((s,x)=>s+Math.max(0,arsValue(x)),0);
   const withdrawals=rows.filter(x=>Number(x.amount)<0).reduce((s,x)=>s+Math.abs(Math.min(0,arsValue(x))),0);
+  const savingUsd=latestRate?total/latestRate:0;
+  const savingHero=$('#savingHero');
+  if(savingHero){
+    savingHero.innerHTML=`<div class="hero-panel">
+      <div class="hero-overline">Ahorros</div>
+      <div class="hero-primary" id="savingHeroUsd">US$ 0</div>
+      <div class="hero-secondary" id="savingHeroArs">${money(total)}</div>
+      <div class="hero-tertiary">
+        ${heroDetail('Aportes acumulados',money(contributions),'Flujos positivos')}
+        ${heroDetail('Retiros / usos',money(withdrawals),'Flujos negativos')}
+        ${heroDetail('TC actual',nf.format(latestRate||0),'ARS / USD')}
+        ${heroDetail('Posición neta',savingUsd>=0?'En positivo':'En negativo','Conversión al TC actual')}
+      </div>
+    </div>`;
+    animateCountCurrency($('#savingHeroUsd'),savingUsd,'USD',950);
+  }
   $('#savingKpis').innerHTML=[
     ['Neto aportado aprox.',money(total),`Conversión con TC de cada mes`],
-    ['Equivalente USD',money(latestRate?total/latestRate:0,'USD'),`TC actual ${nf.format(latestRate)}`],
+    ['Equivalente USD',money(savingUsd,'USD'),`TC actual ${nf.format(latestRate)}`],
     ['Aportes acumulados',money(contributions),'Flujos positivos'],
     ['Retiros / usos',money(withdrawals),'Flujos negativos']
   ].map(k=>`<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');
@@ -2821,8 +2992,7 @@ function localFixedSpecialRows(){
   return local.fixed.filter(x=>['Seguro','Patente'].includes(x.category)&&x.start&&ym(x.start)===ym(x.end||x.start));
 }
 function fixedSpecialAdminRows(){
-  const out=[];
-  for(const [type,source] of [['Seguro',BASE.insurance],['Patente',BASE.patent]]){
+  const out=[];  for(const [type,source] of [['Seguro',BASE.insurance],['Patente',BASE.patent]]){
     source.forEach(r=>{
       const m=ym(r.month), key=fixedSpecialBaseKey(type,m), current=entryByKey(key);
       out.push({type,month:m,key,original:Number(r.amount||0),amount:current?Number(current.amount||0):Number(r.amount||0),source:'Excel',deleted:isDeleted(key),edited:!!editPatch(key)});
@@ -3321,8 +3491,7 @@ function setupMobileExperience(){
   $('#mexpNext').addEventListener('click',()=>{let val;try{val=evaluateAmountExpression(mobileExpenseExpression());}catch(_){return}if(!(val>0))return;$('#mobileExpenseFlow').dataset.amount=String(val);$('#mexpAmountSummary').textContent=money(val,'ARS');$('#mexpAmountStep').classList.remove('active');$('#mexpDetailsStep').classList.add('active');requestAnimationFrame(()=>$('#mexpName').focus())});
   $('#mexpCategoryChips').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-cat]');if(!b)return;$('#mexpCategory').value=b.dataset.mexpCat;$$('.mexp-category-chip').forEach(x=>x.classList.toggle('active',x===b))});
   $('#mexpCategory').addEventListener('change',()=>{$$('.mexp-category-chip').forEach(x=>x.classList.toggle('active',x.dataset.mexpCat===$('#mexpCategory').value))});
-  $('#mexpTypeToggle').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-type]');if(!b)return;setMobileExpenseType(b.dataset.mexpType)});
-  $('#mexpFixedClass').addEventListener('change',toggleMobileFixedInstallments);
+  $('#mexpTypeToggle').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-type]');if(!b)return;setMobileExpenseType(b.dataset.mexpType)});  $('#mexpFixedClass').addEventListener('change',toggleMobileFixedInstallments);
   $('#mexpNewCategoryBtn').addEventListener('click',()=>{const row=$('#mexpNewCategoryRow');row.classList.toggle('show');if(row.classList.contains('show'))requestAnimationFrame(()=>$('#mexpNewCategoryInput').focus())});
   $('#mexpAddCategoryConfirm').addEventListener('click',()=>{const value=$('#mexpNewCategoryInput').value.trim();if(!value)return;if(!addVariableCategory(value))return;const cats=availableVariableCategories(),usage=groupSum(allVariables(),x=>x.category,()=>1),topCats=[...cats].sort((a,b)=>(usage[b]||0)-(usage[a]||0)||a.localeCompare(b,'es')).slice(0,7);$('#mexpCategory').innerHTML=cats.map(c=>`<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');$('#mexpCategory').value=value;$('#mexpCategoryChips').innerHTML=topCats.map(c=>`<button type="button" class="mexp-category-chip ${c===value?'active':''}" data-mexp-cat="${escHtml(c)}">${escHtml(c)}</button>`).join('');$('#mexpNewCategoryInput').value='';$('#mexpNewCategoryRow').classList.remove('show')});
   $('#mexpNewCategoryInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#mexpAddCategoryConfirm').click()}});
