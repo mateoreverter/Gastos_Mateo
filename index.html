@@ -411,6 +411,83 @@ body.dark .app-version{opacity:.58}
   .saving-market-card .market-table th:first-child{z-index:8;background:var(--panel)!important}
 }
 
+
+/* v70 — Encabezados móviles: los títulos mantienen su ancho, controles secundarios sin forzar cortes. */
+@media(max-width:700px){
+  #ahorros .chart-card-head:has(#showFundLetters){display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-items:start;margin-bottom:12px}
+  #ahorros .chart-card-head:has(#showFundLetters) .copy{min-width:0;width:100%;flex:none}
+  #ahorros .chart-card-head:has(#showFundLetters) .section-title-row{width:100%;gap:7px;justify-content:flex-start}
+  #ahorros .chart-card-head:has(#showFundLetters) h3{font-size:15px;line-height:1.32;min-width:0;max-width:none;white-space:normal}
+  #ahorros .chart-card-head:has(#showFundLetters) .check-toggle{justify-self:end;width:auto;max-width:100%;padding:7px 10px;font-size:11px;gap:7px;min-height:34px}
+  #ahorros .chart-card-head:has(#showFundLetters) .check-toggle span{white-space:nowrap}
+
+  #resumen .top-expenses-head{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:6px;margin-bottom:8px}
+  #resumen .top-expenses-head>div{width:100%;min-width:0}
+  #resumen .top-expenses-head .section-title-row{gap:7px;width:100%;justify-content:flex-start}
+  #resumen .top-expenses-head h3{font-size:15px;line-height:1.35;min-width:0;white-space:normal;margin:0}
+  #resumen .top-expenses-month{justify-self:end;min-width:0;width:min(186px,100%);max-width:100%;min-height:34px;margin:0;padding:7px 9px;font-size:12px}
+
+  #ingresos .income-detail-head{display:flex;align-items:center;justify-content:flex-start;gap:0;padding:13px 16px}
+  #ingresos .income-detail-title{width:100%;min-width:0}
+  #ingresos .income-detail-head .section-title-row{width:100%;min-width:0;gap:7px}
+  #ingresos .income-detail-head h3{font-size:15px;line-height:1.35;margin:0;min-width:0;white-space:normal}
+  #ingresos .income-detail-head #incomeTableStatus{display:none!important}
+  #ingresos .income-detail-head .income-table-note{display:none!important}
+
+  #ahorros .saving-market-head{grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-bottom:10px}
+  #ahorros .saving-market-head .section-title-row{gap:6px}
+  #ahorros .saving-market-head h3{font-size:15px;line-height:1.25;white-space:nowrap;margin:0}
+  #ahorros .saving-market-actions{gap:4px}
+  #ahorros .saving-market-actions .btn{min-height:32px;padding:6px 10px;font-size:11px}
+  #ahorros #savingMarketStatus{font-size:10px;white-space:nowrap}
+}
+@media(max-width:370px){
+  #ahorros .saving-market-head{grid-template-columns:1fr;gap:7px}
+  #ahorros .saving-market-actions{display:flex;flex-direction:row;align-items:center;justify-self:end;gap:8px}
+}
+
+
+/* v71: navegación de controles más compacta para títulos de gráficas en móvil. */
+@media(max-width:700px){
+  #ahorros .chart-card-head:has(#showFundLetters) .check-toggle{
+    justify-self:start; width:max-content; max-width:100%; min-height:28px;
+    gap:6px; padding:4px 8px; font-size:10px; font-weight:650;
+    border-radius:8px; background:color-mix(in srgb,var(--panel2) 70%,var(--panel));
+  }
+  #ahorros .chart-card-head:has(#showFundLetters) .check-toggle input[type="checkbox"]{
+    width:14px;height:14px;min-height:0; flex:0 0 auto;
+  }
+  #ahorros .saving-market-actions{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:7px;width:auto}
+  #ahorros #savingMarketStatus{font-size:10px;line-height:1.2;white-space:nowrap;text-align:right}
+  #ahorros #savingMarketRefreshBtn{
+    width:30px;height:30px;min-width:30px;min-height:30px;flex:0 0 30px;
+    padding:0;border-radius:9px;font-size:0;
+  }
+  #ahorros #savingMarketRefreshBtn .market-refresh-symbol{font-size:21px;line-height:1;font-weight:600}
+  #ahorros #savingMarketRefreshBtn .market-refresh-text{display:none}
+  #resumen .top-expenses-head{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,140px);
+    align-items:center;column-gap:5px;row-gap:0;margin-bottom:8px;
+  }
+  #resumen .top-expenses-head>div{min-width:0;width:auto}
+  #resumen .top-expenses-head .section-title-row{min-width:0;gap:5px;flex-wrap:nowrap}
+  #resumen .top-expenses-head h3{font-size:14px;letter-spacing:-.22px;line-height:1.2;white-space:nowrap}
+  #resumen .top-expenses-head .mobile-info-trigger{flex:0 0 19px}
+  #resumen .top-expenses-month{
+    grid-column:2;grid-row:1;justify-self:stretch;width:100%;min-width:0;
+    max-width:140px;min-height:31px;font-size:10px;
+    padding:5px 18px 5px 6px;border-radius:9px;
+  }
+}
+@media(max-width:360px){
+  #resumen .top-expenses-head{grid-template-columns:minmax(0,1fr) 140px;column-gap:3px}
+  #resumen .top-expenses-head h3{font-size:12px;letter-spacing:-.3px}
+  #resumen .top-expenses-month{max-width:140px;font-size:10px;padding-left:6px;padding-right:18px}
+}
+@media(min-width:701px){
+  #ahorros #savingMarketRefreshBtn .market-refresh-symbol{display:none}
+}
+
 </style>
 </head>
 <body class="auth-pending">
@@ -513,7 +590,7 @@ body.dark .app-version{opacity:.58}
       <div class="card"><div class="section-title-row"><h3>Aumento vs inflación</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Variación mensual del sueldo comparada con el IPC nacional.</div></div><div class="desc mobile-info-source">Variación mensual del sueldo comparada con el IPC nacional.</div><div class="chart-wrap"><canvas id="incomeRaiseInflationChart"></canvas></div></div>
     </div>
     <div class="card" style="margin-bottom:14px"><div class="section-title-row"><h3>Poder adquisitivo del sueldo</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Compara tu sueldo real, su promedio móvil de 3 meses y el sueldo que necesitarías para conservar el poder de compra del primer mes de la serie.</div></div><div class="desc mobile-info-source">Compara tu sueldo real, su promedio móvil de 3 meses y el sueldo que necesitarías para conservar el poder de compra del primer mes de la serie.</div><div class="chart-wrap"><canvas id="incomeRealChart"></canvas></div></div>
-    <div class="table-card"><div class="table-head"><div><h3>Detalle mensual de ingresos</h3><span class="income-table-note">Los meses sin IPC publicado quedan pendientes.</span></div><span id="incomeTableStatus"></span></div><div class="table-scroll"><table id="incomeTable"></table></div></div>
+    <div class="table-card"><div class="table-head income-detail-head"><div class="income-detail-title"><div class="section-title-row"><h3>Detalle mensual de ingresos</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" id="incomeDetailInfo" role="note">Los meses sin IPC publicado quedan pendientes.</div></div><span class="income-table-note mobile-info-source">Los meses sin IPC publicado quedan pendientes.</span></div><span id="incomeTableStatus"></span></div><div class="table-scroll"><table id="incomeTable"></table></div></div>
   </section>
 
   <section class="page" id="fijos">
@@ -603,7 +680,7 @@ body.dark .app-version{opacity:.58}
     <div class="card saving-market-card">
       <div class="saving-market-head">
         <div><div class="section-title-row"><h3>Cartera a mercado</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Cotizaciones de Yahoo Finance para las posiciones con símbolo disponible. El P&amp;L es aproximado contra el neto histórico de movimientos.</div></div><div class="desc mobile-info-source" style="margin-bottom:0">Cotizaciones de Yahoo Finance para las posiciones con símbolo disponible. El P&amp;L es aproximado contra el neto histórico de movimientos.</div></div>
-        <div class="saving-market-actions"><span class="market-status" id="savingMarketStatus">Sin actualizar</span><button class="btn primary" type="button" id="savingMarketRefreshBtn">↻ Actualizar</button></div>
+        <div class="saving-market-actions"><span class="market-status" id="savingMarketStatus">Sin actualizar</span><button class="btn primary" type="button" id="savingMarketRefreshBtn" title="Actualizar cotizaciones" aria-label="Actualizar cotizaciones"><span class="market-refresh-symbol" aria-hidden="true">⟳</span><span class="market-refresh-text">Actualizar</span></button></div>
       </div>
       <div class="grid-kpi market-kpis" id="savingMarketKpis"></div>
       <div class="table-scroll"><table class="market-table" id="savingMarketTable"></table></div>
@@ -646,7 +723,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v69.1226</footer>
+    <footer class="app-version" aria-label="Versión de la app">v71.1226</footer>
   </div>
 </div>
 
@@ -1670,6 +1747,7 @@ function renderIncome(){
     table.innerHTML='<thead><tr><th>Mes</th><th>Sueldo</th><th>Otros ingresos</th><th>Ingreso total</th><th>Aumento mensual</th><th>Inflación</th><th>Variación real mensual</th><th>Sueldo para mantener poder de compra</th><th>Poder adquisitivo vs inicio</th></tr></thead><tbody>'+detailMonths.map(m=>{const r=salaryByMonth[m];const salary=Number(salaryFor(m)||0),extra=extraIncomeTotalFor(m),total=salary+extra;return `<tr><td>${monthLabel(m)}</td><td class="num">${salary?money(salary):'—'}</td><td class="num">${extra?money(extra):'—'}</td><td class="num"><b>${money(total)}</b></td><td class="num">${r?.raise==null?'—':nf.format(r.raise)+'%'}</td><td class="num">${r?.inf==null?'Pendiente':nf.format(r.inf)+'%'}</td><td class="num ${r?.realMonthly!=null&&r.realMonthly<0?'bad':'good'}">${r?.realMonthly==null?'—':`${r.realMonthly>=0?'+':''}${nf.format(r.realMonthly)}%`}</td><td class="num">${r?.needed==null?'—':money(r.needed)}</td><td class="num ${r?.realVsBase!=null&&r.realVsBase<0?'bad':'good'}">${r?.realVsBase==null?'—':`${r.realVsBase>=0?'+':''}${nf.format(r.realVsBase)}%`}</td></tr>`}).join('')+'</tbody>';
   }
   const st=$('#incomeTableStatus');if(st)st.textContent=lastIpcM?`IPC disponible hasta ${monthLabel(lastIpcM)}`:'IPC pendiente';
+  const info=$('#incomeDetailInfo');if(info)info.textContent=`Los meses sin IPC publicado quedan pendientes. ${st?.textContent||'IPC pendiente'}.`;
   if(!ipcState.loading&&!ipcState.rows.length)refreshInflationData();
 }
 
@@ -3226,7 +3304,7 @@ function setupMobileInfoLegends(){
       const row=btn.closest('.section-title-row'),pop=row?.querySelector('.mobile-info-popover');
       if(!pop)return;
       const source=row.nextElementSibling;
-      if(source?.classList.contains('mobile-info-source'))pop.textContent=source.textContent.trim();
+      if(source?.classList.contains('mobile-info-source')&&pop.id!=='incomeDetailInfo')pop.textContent=source.textContent.trim();
       $$('.mobile-info-popover.show').forEach(x=>{if(x!==pop){x.classList.remove('show');x.parentElement?.querySelector('.mobile-info-trigger')?.setAttribute('aria-expanded','false')}});
       const visible=pop.classList.toggle('show');
       btn.setAttribute('aria-expanded',String(visible));
