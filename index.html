@@ -618,11 +618,12 @@ body.dark .app-version{opacity:.58}
   #variables .mobile-category-item{display:block;width:100%;padding:10px 9px 9px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text);text-align:left;cursor:pointer;min-width:0;transition:background .18s ease,border-color .18s ease}
   #variables .mobile-category-item:active{background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
   #variables .mobile-category-item.selected{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border-color:color-mix(in srgb,var(--accent) 27%,var(--border))}
-  #variables .mobile-category-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;min-width:0}
-  #variables .mobile-category-name{display:flex;align-items:center;gap:9px;min-width:0;font-size:12px;font-weight:700}
-  #variables .mobile-category-rank{font-size:10px;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:650;flex:0 0 20px}
-  #variables .mobile-category-text{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #variables .mobile-category-amount{white-space:nowrap;font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--text)}
+  /* Layout en grilla: Safari iOS ya no colapsa el ancho de los nombres. */
+  #variables .mobile-category-heading{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start;column-gap:10px;margin-bottom:9px;min-width:0;width:100%}
+  #variables .mobile-category-name{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:9px;min-width:0;width:100%;font-size:12.5px;line-height:1.4;font-weight:700}
+  #variables .mobile-category-rank{font-size:10px;line-height:1.75;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:650;white-space:nowrap}
+  #variables .mobile-category-text{display:block;min-width:0;width:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;word-break:normal}
+  #variables .mobile-category-amount{white-space:nowrap;font-size:12px;line-height:1.5;font-weight:850;font-variant-numeric:tabular-nums;color:var(--text);text-align:right}
   #variables .mobile-category-track{display:block;width:100%;height:12px;background:color-mix(in srgb,var(--accent) 10%,var(--panel2));border-radius:5px;overflow:hidden}
   #variables .mobile-category-fill{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#247b65,#4ab28f);min-width:3px}
   #variables .mobile-category-item:first-child .mobile-category-fill{background:linear-gradient(90deg,#1a8b68,#54bd92)}
@@ -873,7 +874,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v78.1226</footer>
+    <footer class="app-version" aria-label="Versión de la app">v79.1226</footer>
   </div>
 </div>
 
@@ -995,8 +996,8 @@ body.dark .app-version{opacity:.58}
 
 <div class="modal-backdrop" id="marketConfigModal">
   <div class="modal wide">
-    <div class="modal-head"><div><h2>Configuración de cartera</h2><div class="small">Acciones, ETFs y CEDEARs usan ticker Yahoo. Para fondos/letras podés cargar manualmente el valor total actual de la posición.</div></div><button class="close" id="closeMarketConfig">×</button></div>
-    <div class="market-config-list" id="marketConfigList"></div>    <div class="form-actions"><button type="button" class="btn" id="cancelMarketConfig">Cancelar</button><button type="button" class="btn primary" id="saveMarketConfig">Guardar y actualizar</button></div>
+    <div class="modal-head"><div><h2>Configuración de cartera</h2><div class="small">Acciones, ETFs y CEDEARs usan ticker Yahoo. Para fondos/letras podés cargar manualmente el valor total actual de la posición.</div></div><button class="close" id="closeMarketConfig">×</button></div>    <div class="market-config-list" id="marketConfigList"></div>
+    <div class="form-actions"><button type="button" class="btn" id="cancelMarketConfig">Cancelar</button><button type="button" class="btn primary" id="saveMarketConfig">Guardar y actualizar</button></div>
   </div>
 </div>
 
@@ -1494,8 +1495,8 @@ function renameVariableCategory(oldName,newName){
 function deleteVariableCategory(name){
   const value=String(name||'').trim();if(!value)return;
   const usage=allVariables().filter(x=>x.category===value).length;
-  const msg=usage?`¿Quitar “${value}” de las categorías disponibles?\n\nHay ${usage} movimiento${usage===1?'':'s'} histórico${usage===1?'':'s'} con esta categoría. No se borrarán ni cambiarán.`:`¿Eliminar la categoría “${value}”?`;
-  if(!confirm(msg))return;  local.variableCategories=(local.variableCategories||[]).filter(x=>x!==value);saveLocal();syncVariableCategoryInputs();syncVariableCategoryFilter();renderAdmin();refreshDataViews();
+  const msg=usage?`¿Quitar “${value}” de las categorías disponibles?\n\nHay ${usage} movimiento${usage===1?'':'s'} histórico${usage===1?'':'s'} con esta categoría. No se borrarán ni cambiarán.`:`¿Eliminar la categoría “${value}”?`;  if(!confirm(msg))return;
+  local.variableCategories=(local.variableCategories||[]).filter(x=>x!==value);saveLocal();syncVariableCategoryInputs();syncVariableCategoryFilter();renderAdmin();refreshDataViews();
 }
 
 function resolvePaymentMethod(payment){
@@ -1993,8 +1994,8 @@ function renderSummary(){
   const ratioRows=rows.filter(x=>x.salary && (x.fixed||x.variable));
   makeChart('ratio','#ratioChart',{type:'bar',data:{labels:ratioRows.map(x=>shortMonth(x.month)),datasets:[
     {label:'Fijos / sueldo',data:ratioRows.map(x=>x.fixed?x.fixed/x.salary*100:null),backgroundColor:palette[3]},
-    {label:'Variables / sueldo',data:ratioRows.map(x=>x.variable?x.variable/x.salary*100:null),backgroundColor:palette[6]}
-  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}}}}});
+    {label:'Variables / sueldo',data:ratioRows.map(x=>x.variable?x.variable/x.salary*100:null),backgroundColor:palette[6]}  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}}}}});
+
   const mixRows=rows.filter(x=>x.fixed||x.variable);
   makeChart('mix','#mixChart',{type:'bar',data:{labels:mixRows.map(x=>shortMonth(x.month)),datasets:[
     {label:'Gasto fijo',data:mixRows.map(x=>x.fixed||0),backgroundColor:palette[3],stack:'g'},
@@ -2492,8 +2493,8 @@ function cardCycleFor(payment,m){
     if(prior?.closeDate){const day=Number(prior.closeDate.slice(-2));closeDate=dateWithDay(m,day);estimatedClose=prior.month!==m;}
   }
   if(!dueDate){
-    const prior=latestPriorCardCycle(payment,m,'dueDate');
-    if(prior?.dueDate){      const offset=monthDistance(prior.month,ym(prior.dueDate)),targetDueMonth=addMonthsKey(m,offset),day=Number(prior.dueDate.slice(-2));
+    const prior=latestPriorCardCycle(payment,m,'dueDate');    if(prior?.dueDate){
+      const offset=monthDistance(prior.month,ym(prior.dueDate)),targetDueMonth=addMonthsKey(m,offset),day=Number(prior.dueDate.slice(-2));
       dueDate=dateWithDay(targetDueMonth,day);estimatedDue=prior.month!==m;
     }
   }
@@ -2991,8 +2992,8 @@ function fixedSpecialBaseKey(type,m){return type==='Seguro'?`fix|insurance|${m}`
 function localFixedSpecialRows(){
   return local.fixed.filter(x=>['Seguro','Patente'].includes(x.category)&&x.start&&ym(x.start)===ym(x.end||x.start));
 }
-function fixedSpecialAdminRows(){
-  const out=[];  for(const [type,source] of [['Seguro',BASE.insurance],['Patente',BASE.patent]]){
+function fixedSpecialAdminRows(){  const out=[];
+  for(const [type,source] of [['Seguro',BASE.insurance],['Patente',BASE.patent]]){
     source.forEach(r=>{
       const m=ym(r.month), key=fixedSpecialBaseKey(type,m), current=entryByKey(key);
       out.push({type,month:m,key,original:Number(r.amount||0),amount:current?Number(current.amount||0):Number(r.amount||0),source:'Excel',deleted:isDeleted(key),edited:!!editPatch(key)});
@@ -3490,8 +3491,8 @@ function setupMobileExperience(){
   $('#mexpKeypad').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;const k=b.dataset.key;let expr=mobileExpenseExpression();if(k==='clear')expr='';else if(k==='back')expr=expr.slice(0,-1);else{if(expr.length>=24)return;expr+=k}setMobileExpenseExpression(expr)});
   $('#mexpNext').addEventListener('click',()=>{let val;try{val=evaluateAmountExpression(mobileExpenseExpression());}catch(_){return}if(!(val>0))return;$('#mobileExpenseFlow').dataset.amount=String(val);$('#mexpAmountSummary').textContent=money(val,'ARS');$('#mexpAmountStep').classList.remove('active');$('#mexpDetailsStep').classList.add('active');requestAnimationFrame(()=>$('#mexpName').focus())});
   $('#mexpCategoryChips').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-cat]');if(!b)return;$('#mexpCategory').value=b.dataset.mexpCat;$$('.mexp-category-chip').forEach(x=>x.classList.toggle('active',x===b))});
-  $('#mexpCategory').addEventListener('change',()=>{$$('.mexp-category-chip').forEach(x=>x.classList.toggle('active',x.dataset.mexpCat===$('#mexpCategory').value))});
-  $('#mexpTypeToggle').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-type]');if(!b)return;setMobileExpenseType(b.dataset.mexpType)});  $('#mexpFixedClass').addEventListener('change',toggleMobileFixedInstallments);
+  $('#mexpCategory').addEventListener('change',()=>{$$('.mexp-category-chip').forEach(x=>x.classList.toggle('active',x.dataset.mexpCat===$('#mexpCategory').value))});  $('#mexpTypeToggle').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-type]');if(!b)return;setMobileExpenseType(b.dataset.mexpType)});
+  $('#mexpFixedClass').addEventListener('change',toggleMobileFixedInstallments);
   $('#mexpNewCategoryBtn').addEventListener('click',()=>{const row=$('#mexpNewCategoryRow');row.classList.toggle('show');if(row.classList.contains('show'))requestAnimationFrame(()=>$('#mexpNewCategoryInput').focus())});
   $('#mexpAddCategoryConfirm').addEventListener('click',()=>{const value=$('#mexpNewCategoryInput').value.trim();if(!value)return;if(!addVariableCategory(value))return;const cats=availableVariableCategories(),usage=groupSum(allVariables(),x=>x.category,()=>1),topCats=[...cats].sort((a,b)=>(usage[b]||0)-(usage[a]||0)||a.localeCompare(b,'es')).slice(0,7);$('#mexpCategory').innerHTML=cats.map(c=>`<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');$('#mexpCategory').value=value;$('#mexpCategoryChips').innerHTML=topCats.map(c=>`<button type="button" class="mexp-category-chip ${c===value?'active':''}" data-mexp-cat="${escHtml(c)}">${escHtml(c)}</button>`).join('');$('#mexpNewCategoryInput').value='';$('#mexpNewCategoryRow').classList.remove('show')});
   $('#mexpNewCategoryInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#mexpAddCategoryConfirm').click()}});
