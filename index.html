@@ -374,6 +374,43 @@ body.dark .app-version{opacity:.58}
   #mobileAddExpenseFab.mobile-only{display:grid!important}
 }
 @media(max-width:600px){.app{padding:14px}.grid-kpi{grid-template-columns:1fr 1fr}.kpi .value{font-size:20px}.form-grid{grid-template-columns:1fr}.chart-wrap{height:260px}.field{min-width:100%;width:100%}}
+
+.modal-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}.modal-head-tools{display:flex;align-items:center;gap:8px}
+.section-title-row{display:flex;align-items:center;gap:8px;position:relative;min-width:0}
+.mobile-info-trigger{display:none;border:1px solid var(--border);background:var(--panel2);color:var(--muted);width:22px;height:22px;border-radius:999px;font-size:12px;font-weight:800;line-height:1;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;padding:0}
+.mobile-info-popover{display:none;position:absolute;top:calc(100% + 8px);right:0;max-width:min(250px,74vw);padding:10px 11px;border-radius:12px;background:var(--panel2);border:1px solid var(--border);box-shadow:0 14px 34px rgba(0,0,0,.24);font-size:11px;line-height:1.45;color:var(--text);z-index:12}
+.mobile-info-popover.show{display:block}
+@media(max-width:700px){
+  .mobile-info-trigger{display:inline-flex}
+  .mobile-info-source{display:none!important}
+  .saving-market-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px}
+  .saving-market-actions{width:auto;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .saving-market-actions .btn{flex:0 0 auto;min-height:34px;padding:7px 11px;font-size:12px;border-radius:10px}
+  .market-status{text-align:right;font-size:11px}
+  .saving-market-card .table-scroll{position:relative}
+  .market-table th:first-child,.market-table td:first-child{position:sticky;left:0;z-index:3;background:var(--panel);box-shadow:none}
+  .market-table th:first-child{z-index:4}
+}
+
+
+/* v67: mobile information is built into markup (no JS-dependent title layout). */
+@media(max-width:700px){
+  .mobile-info-source,.card .mobile-info-source,.saving-market-head .mobile-info-source,.chart-card-head .mobile-info-source{display:none!important}
+  .section-title-row{display:flex;align-items:center;gap:6px;position:relative;min-width:0}
+  .section-title-row .mobile-info-trigger{display:inline-grid!important;place-items:center;width:19px;height:19px;padding:0;border-radius:6px;line-height:1;color:color-mix(in srgb,var(--accent) 48%,var(--muted));border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border));background:color-mix(in srgb,var(--accent) 12%,var(--panel2));box-shadow:none;touch-action:manipulation;transition:background .16s ease,border-color .16s ease}
+  .section-title-row .mobile-info-trigger .info-symbol{width:11px;height:11px;display:block}
+  .section-title-row .mobile-info-trigger:active{background:color-mix(in srgb,var(--accent) 23%,var(--panel2))}
+  .section-title-row .mobile-info-trigger[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 23%,var(--panel2));border-color:color-mix(in srgb,var(--accent) 35%,var(--border));box-shadow:none}
+  .section-title-row .mobile-info-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .section-title-row .mobile-info-popover{display:none;z-index:40;min-width:190px;max-width:min(270px,77vw);width:max-content;right:auto;left:0;top:calc(100% + 8px);color:var(--text);background:var(--panel2);border:1px solid var(--border);box-shadow:0 14px 35px rgba(0,0,0,.38)}
+  .section-title-row .mobile-info-popover.show{display:block}
+  .saving-market-card .table-scroll{margin:0!important;padding:0!important;position:relative;overflow-x:auto;overflow-y:auto;overscroll-behavior-x:contain;border-radius:0 0 12px 12px}
+  .saving-market-card .market-table{border-collapse:separate;border-spacing:0;min-width:740px;margin:0}
+  .saving-market-card .market-table th:first-child,.saving-market-card .market-table td:first-child{position:sticky!important;left:0!important;z-index:6;min-width:105px;width:105px;max-width:105px;background:var(--panel)!important;background-clip:border-box;box-shadow:none;transition:box-shadow .16s ease}
+  .saving-market-card .table-scroll.is-hscrolled .market-table th:first-child,.saving-market-card .table-scroll.is-hscrolled .market-table td:first-child{box-shadow:2px 0 0 color-mix(in srgb,var(--border) 80%,transparent),13px 0 18px -11px rgba(0,0,0,.70)}
+  .saving-market-card .market-table th:first-child{z-index:8;background:var(--panel)!important}
+}
+
 </style>
 </head>
 <body class="auth-pending">
@@ -412,8 +449,8 @@ body.dark .app-version{opacity:.58}
     <div class="actions">
       <span class="sync-pill" id="syncPill" title="Estado de sincronización"><span class="sync-dot"></span><span id="syncStatus">Sin conectar</span></span>
       <button class="btn toolbar-icon-btn small" id="syncNowBtn" type="button" title="Sincronizar ahora" aria-label="Sincronizar ahora">⟳</button>
-      <button class="btn toolbar-icon-btn small" id="importStateBtn" type="button" title="Importar respaldo" aria-label="Importar respaldo">⭱</button>
-      <button class="btn toolbar-icon-btn small" id="exportBtn" type="button" title="Exportar respaldo" aria-label="Exportar respaldo">⭳</button>
+      <button class="btn toolbar-icon-btn small" id="importStateBtn" type="button" title="Importar respaldo" aria-label="Importar respaldo" style="display:none">⭱</button>
+      <button class="btn toolbar-icon-btn small" id="exportBtn" type="button" title="Exportar respaldo" aria-label="Exportar respaldo" style="display:none">⭳</button>
       <button class="btn toolbar-icon-btn" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
       <button class="btn toolbar-icon-btn" id="adminBtn" type="button" title="Administrar datos" aria-label="Administrar datos">⚙</button>
       <button class="btn toolbar-icon-btn danger" id="logoutBtn" type="button" title="Cerrar sesión" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg></button>
@@ -452,12 +489,12 @@ body.dark .app-version{opacity:.58}
     <div class="status-row" id="statusRow"></div>
     <div class="grid-kpi" id="summaryKpis"></div>
     <div class="grid2">
-      <div class="card"><h3>Evolución mensual</h3><div class="desc">Sueldo, gastos fijos, variables y ahorro neto. Elegí qué series querés ver.</div><div class="overview-series-controls" id="overviewSeriesControls"><label class="overview-series-toggle"><input type="checkbox" data-overview-series="salary" checked><span>Sueldo</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="fixed" checked><span>Gasto fijo</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="variable" checked><span>Gasto variable</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="savings" checked><span>Ahorro neto</span></label></div><div class="chart-wrap"><canvas id="overviewChart"></canvas></div></div>
-      <div class="card"><h3>Gastos vs sueldo</h3><div class="desc">Meses con sueldo y gastos disponibles.</div><div class="chart-wrap"><canvas id="ratioChart"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Evolución mensual</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Sueldo, gastos fijos, variables y ahorro neto. Elegí qué series querés ver.</div></div><div class="desc mobile-info-source">Sueldo, gastos fijos, variables y ahorro neto. Elegí qué series querés ver.</div><div class="overview-series-controls" id="overviewSeriesControls"><label class="overview-series-toggle"><input type="checkbox" data-overview-series="salary" checked><span>Sueldo</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="fixed" checked><span>Gasto fijo</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="variable" checked><span>Gasto variable</span></label><label class="overview-series-toggle"><input type="checkbox" data-overview-series="savings" checked><span>Ahorro neto</span></label></div><div class="chart-wrap"><canvas id="overviewChart"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Gastos vs sueldo</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Meses con sueldo y gastos disponibles.</div></div><div class="desc mobile-info-source">Meses con sueldo y gastos disponibles.</div><div class="chart-wrap"><canvas id="ratioChart"></canvas></div></div>
     </div>
     <div class="grid2">
-      <div class="card"><h3>Composición de gastos</h3><div class="desc">Fijos + variables para los meses con información disponible.</div><div class="chart-wrap sm"><canvas id="mixChart"></canvas></div></div>
-      <div class="card"><div class="top-expenses-head"><div><h3>Top 10 gastos del mes</h3><div class="desc" id="topExpensesDesc">Mayores gastos fijos y variables del mes seleccionado.</div></div><select id="topExpensesMonth" class="top-expenses-month" aria-label="Mes del Top 10"></select></div><div class="top-expenses-layout"><div class="top-expenses-chart"><canvas id="topExpensesChart"></canvas></div><div class="top-expenses-legend" id="topExpensesLegend"></div></div></div>
+      <div class="card"><div class="section-title-row"><h3>Composición de gastos</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Fijos + variables para los meses con información disponible.</div></div><div class="desc mobile-info-source">Fijos + variables para los meses con información disponible.</div><div class="chart-wrap sm"><canvas id="mixChart"></canvas></div></div>
+      <div class="card"><div class="top-expenses-head"><div><div class="section-title-row"><h3>Top 10 gastos del mes</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Mayores gastos fijos y variables del mes seleccionado.</div></div><div class="desc mobile-info-source" id="topExpensesDesc">Mayores gastos fijos y variables del mes seleccionado.</div></div><select id="topExpensesMonth" class="top-expenses-month" aria-label="Mes del Top 10"></select></div><div class="top-expenses-layout"><div class="top-expenses-chart"><canvas id="topExpensesChart"></canvas></div><div class="top-expenses-legend" id="topExpensesLegend"></div></div></div>
     </div>
     <div class="table-card"><div class="table-head"><h3>Resumen mensual</h3><span>Datos consolidados del dashboard</span></div><div class="table-scroll"><table id="summaryTable"></table></div></div>
   </section>
@@ -472,10 +509,10 @@ body.dark .app-version{opacity:.58}
     </div>
     <div class="grid-kpi" id="incomeKpis"></div>
     <div class="grid2">
-      <div class="card"><h3>Evolución del sueldo</h3><div class="desc">Sueldo nominal mes a mes.</div><div class="chart-wrap"><canvas id="incomeSalaryChart"></canvas></div></div>
-      <div class="card"><h3>Aumento vs inflación</h3><div class="desc">Variación mensual del sueldo comparada con el IPC nacional.</div><div class="chart-wrap"><canvas id="incomeRaiseInflationChart"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Evolución del sueldo</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Sueldo nominal mes a mes.</div></div><div class="desc mobile-info-source">Sueldo nominal mes a mes.</div><div class="chart-wrap"><canvas id="incomeSalaryChart"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Aumento vs inflación</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Variación mensual del sueldo comparada con el IPC nacional.</div></div><div class="desc mobile-info-source">Variación mensual del sueldo comparada con el IPC nacional.</div><div class="chart-wrap"><canvas id="incomeRaiseInflationChart"></canvas></div></div>
     </div>
-    <div class="card" style="margin-bottom:14px"><h3>Poder adquisitivo del sueldo</h3><div class="desc">Compara tu sueldo real, su promedio móvil de 3 meses y el sueldo que necesitarías para conservar el poder de compra del primer mes de la serie.</div><div class="chart-wrap"><canvas id="incomeRealChart"></canvas></div></div>
+    <div class="card" style="margin-bottom:14px"><div class="section-title-row"><h3>Poder adquisitivo del sueldo</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Compara tu sueldo real, su promedio móvil de 3 meses y el sueldo que necesitarías para conservar el poder de compra del primer mes de la serie.</div></div><div class="desc mobile-info-source">Compara tu sueldo real, su promedio móvil de 3 meses y el sueldo que necesitarías para conservar el poder de compra del primer mes de la serie.</div><div class="chart-wrap"><canvas id="incomeRealChart"></canvas></div></div>
     <div class="table-card"><div class="table-head"><div><h3>Detalle mensual de ingresos</h3><span class="income-table-note">Los meses sin IPC publicado quedan pendientes.</span></div><span id="incomeTableStatus"></span></div><div class="table-scroll"><table id="incomeTable"></table></div></div>
   </section>
 
@@ -485,15 +522,15 @@ body.dark .app-version{opacity:.58}
     </div>
     <div class="grid-kpi" id="fixedKpis"></div>
     <div class="grid2">
-      <div class="card"><h3>Evolución de gastos fijos</h3><div class="desc">Histórico cerrado + mes actual/sin cierre + compromisos futuros.</div><div class="chart-wrap"><canvas id="fixedEvolution"></canvas></div></div>
-      <div class="card"><h3>Composición del mes</h3><div class="desc">Suscripciones, cuotas y gasto fijo HB20 cuando corresponde.</div><div class="chart-wrap"><canvas id="fixedCategory"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Evolución de gastos fijos</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Histórico cerrado + mes actual/sin cierre + compromisos futuros.</div></div><div class="desc mobile-info-source">Histórico cerrado + mes actual/sin cierre + compromisos futuros.</div><div class="chart-wrap"><canvas id="fixedEvolution"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Composición del mes</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Suscripciones, cuotas y gasto fijo HB20 cuando corresponde.</div></div><div class="desc mobile-info-source">Suscripciones, cuotas y gasto fijo HB20 cuando corresponde.</div><div class="chart-wrap"><canvas id="fixedCategory"></canvas></div></div>
     </div>
     <div class="grid2 fixed-lower-grid">
       <div class="stack-col">
-        <div class="card"><h3>Por medio de pago</h3><div class="desc">Solo gastos de la tabla maestra de tarjeta/transferencias.</div><div class="chart-wrap sm"><canvas id="fixedPayment"></canvas></div></div>
+        <div class="card"><div class="section-title-row"><h3>Por medio de pago</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Solo gastos de la tabla maestra de tarjeta/transferencias.</div></div><div class="desc mobile-info-source">Solo gastos de la tabla maestra de tarjeta/transferencias.</div><div class="chart-wrap sm"><canvas id="fixedPayment"></canvas></div></div>
         <div class="card hb20-card">
           <div class="hb20-head">
-            <div><h3>Gastos fijos HB20</h3><div class="desc" id="hb20FixedDesc" style="margin-bottom:0">Evolución mensual de seguro y patente.</div></div>
+            <div><div class="section-title-row"><h3>Gastos fijos HB20</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Evolución mensual de seguro y patente.</div></div><div class="desc mobile-info-source" id="hb20FixedDesc" style="margin-bottom:0">Evolución mensual de seguro y patente.</div></div>
             <div class="hb20-view-actions">
               <div class="mini-tabs" id="hb20FixedTabs" aria-label="Elegir gasto fijo HB20">
                 <button type="button" class="mini-tab" data-hb20-tab="Seguro">Seguro</button>
@@ -507,7 +544,7 @@ body.dark .app-version{opacity:.58}
       </div>
       <div class="card fixed-installments-card">
         <div class="hb20-head">
-          <div><h3 id="installmentsCardTitle">Cuotas activas</h3><div class="desc" id="installmentsCardDesc" style="margin-bottom:0">Avance de las compras financiadas del mes elegido.</div></div>
+          <div><div class="section-title-row"><h3 id="installmentsCardTitle">Cuotas activas</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Avance de las compras financiadas del mes elegido.</div></div><div class="desc mobile-info-source" id="installmentsCardDesc" style="margin-bottom:0">Avance de las compras financiadas del mes elegido.</div></div>
           <div class="mini-tabs" id="installmentsViewTabs" aria-label="Elegir cuotas activas o vencidas">
             <button type="button" class="mini-tab active" data-installments-view="active">Activas</button>
             <button type="button" class="mini-tab" data-installments-view="expired">Vencidas</button>
@@ -536,16 +573,16 @@ body.dark .app-version{opacity:.58}
     <div class="grid-kpi" id="varKpis"></div>
     <div class="grid2">
       <div class="card"><h3>Gasto por categoría</h3><div class="chart-wrap scroll-y" style="margin-top:10px" id="varCategoryWrap"><div class="chart-scroll-inner" id="varCategoryChartInner"><canvas id="varCategoryChart"></canvas></div></div></div>
-      <div class="card"><h3>Gasto diario</h3><div class="desc">Ritmo de gasto dentro del mes seleccionado.</div><div class="chart-wrap"><canvas id="varDailyChart"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Gasto diario</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Ritmo de gasto dentro del mes seleccionado.</div></div><div class="desc mobile-info-source">Ritmo de gasto dentro del mes seleccionado.</div><div class="chart-wrap"><canvas id="varDailyChart"></canvas></div></div>
     </div>
-    <div class="card" style="margin-bottom:14px"><h3>Gasto variable por mes</h3><div class="desc">Total de gastos variables registrados en cada mes.</div><div class="chart-wrap sm"><canvas id="varMonthlyChart"></canvas></div></div>
-    <div class="card" style="margin-bottom:14px"><h3>Medios de pago</h3><div class="desc">Distribución del gasto variable filtrado.</div><div class="chart-wrap sm"><canvas id="varPaymentChart"></canvas></div></div>
+    <div class="card" style="margin-bottom:14px"><div class="section-title-row"><h3>Gasto variable por mes</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Total de gastos variables registrados en cada mes.</div></div><div class="desc mobile-info-source">Total de gastos variables registrados en cada mes.</div><div class="chart-wrap sm"><canvas id="varMonthlyChart"></canvas></div></div>
+    <div class="card" style="margin-bottom:14px"><div class="section-title-row"><h3>Medios de pago</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Distribución del gasto variable filtrado.</div></div><div class="desc mobile-info-source">Distribución del gasto variable filtrado.</div><div class="chart-wrap sm"><canvas id="varPaymentChart"></canvas></div></div>
     <div class="table-card"><div class="table-head"><h3>Movimientos</h3><span id="varCount"></span></div><div class="table-scroll"><table id="varTable"></table></div></div>
   </section>
 
   <section class="page" id="tarjetas">
     <div class="cards-page-head">
-      <div class="cards-page-copy"><h2>Tarjetas</h2><p>Resumen por ciclo de tarjeta. Cuando configurás el cierre, los consumos posteriores pasan automáticamente al resumen siguiente. No incluye débito, efectivo ni transferencias.</p></div>
+      <div class="cards-page-copy"><div class="section-title-row"><h2>Tarjetas</h2><button type="button" class="mobile-info-trigger" aria-label="Información sobre Tarjetas" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Resumen por ciclo de tarjeta. Cuando configurás el cierre, los consumos posteriores pasan automáticamente al resumen siguiente. No incluye débito, efectivo ni transferencias.</div></div><p class="mobile-info-source">Resumen por ciclo de tarjeta. Cuando configurás el cierre, los consumos posteriores pasan automáticamente al resumen siguiente. No incluye débito, efectivo ni transferencias.</p></div>
       <div class="card-date-actions"><div class="field"><label>Mes del resumen</label><select id="cardsMonth"></select></div></div>
     </div>
     <div class="card credit-total-card" style="margin-bottom:16px">
@@ -565,19 +602,19 @@ body.dark .app-version{opacity:.58}
     <div class="grid-kpi" id="savingKpis"></div>
     <div class="card saving-market-card">
       <div class="saving-market-head">
-        <div><h3>Cartera a mercado</h3><div class="desc" style="margin-bottom:0">Cotizaciones de Yahoo Finance para las posiciones con símbolo disponible. El P&amp;L es aproximado contra el neto histórico de movimientos.</div></div>
+        <div><div class="section-title-row"><h3>Cartera a mercado</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Cotizaciones de Yahoo Finance para las posiciones con símbolo disponible. El P&amp;L es aproximado contra el neto histórico de movimientos.</div></div><div class="desc mobile-info-source" style="margin-bottom:0">Cotizaciones de Yahoo Finance para las posiciones con símbolo disponible. El P&amp;L es aproximado contra el neto histórico de movimientos.</div></div>
         <div class="saving-market-actions"><span class="market-status" id="savingMarketStatus">Sin actualizar</span><button class="btn primary" type="button" id="savingMarketRefreshBtn">↻ Actualizar</button></div>
       </div>
       <div class="grid-kpi market-kpis" id="savingMarketKpis"></div>
       <div class="table-scroll"><table class="market-table" id="savingMarketTable"></table></div>
     </div>
     <div class="grid2">
-      <div class="card"><h3>Ahorro neto por mes</h3><div class="desc">Aportes y retiros convertidos a ARS con la cotización mensual.</div><div class="chart-wrap"><canvas id="savingMonthly"></canvas></div></div>
-      <div class="card"><h3>Motivos</h3><div class="desc">Flujo neto acumulado por motivo.</div><div class="chart-wrap"><canvas id="savingReason"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Ahorro neto por mes</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Aportes y retiros convertidos a ARS con la cotización mensual.</div></div><div class="desc mobile-info-source">Aportes y retiros convertidos a ARS con la cotización mensual.</div><div class="chart-wrap"><canvas id="savingMonthly"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Motivos</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Flujo neto acumulado por motivo.</div></div><div class="desc mobile-info-source">Flujo neto acumulado por motivo.</div><div class="chart-wrap"><canvas id="savingReason"></canvas></div></div>
     </div>
     <div class="card" style="margin-bottom:14px">
       <div class="chart-card-head">
-        <div class="copy"><h3>Nominales actuales por activo</h3><div class="desc" style="margin-bottom:0">Tenencia neta reconstruida a partir de los movimientos. Al pasar por una barra también ves el monto neto histórico en ARS; todavía no es valuación de mercado.</div></div>
+        <div class="copy"><div class="section-title-row"><h3>Nominales actuales por activo</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Tenencia neta reconstruida a partir de los movimientos. Al pasar por una barra también ves el monto neto histórico en ARS; todavía no es valuación de mercado.</div></div><div class="desc mobile-info-source" style="margin-bottom:0">Tenencia neta reconstruida a partir de los movimientos. Al pasar por una barra también ves el monto neto histórico en ARS; todavía no es valuación de mercado.</div></div>
         <label class="check-toggle compact" title="Ocultar o mostrar fondos y letras solo en este gráfico"><input type="checkbox" id="showFundLetters" checked><span>Mostrar fondos/letras</span></label>
       </div>
       <div class="chart-wrap sm" id="savingAssetsWrap"><canvas id="savingAssets"></canvas></div>
@@ -602,14 +639,14 @@ body.dark .app-version{opacity:.58}
     <p class="gift-instruction">Tocá una cuota para marcarla como pagada. Tocá el nombre para marcar/desmarcar todas las cuotas de esa persona, o el encabezado de una cuota para hacerlo con todo el grupo. Se guarda automáticamente en tu cuenta.</p>
     <div class="grid-kpi" id="giftKpis"></div>
     <div class="grid2">
-      <div class="card"><h3>Estado por cuota</h3><div class="desc">Total esperado vs. monto ya pagado por cada cuota.</div><div class="chart-wrap"><canvas id="giftChart"></canvas></div></div>
-      <div class="card"><h3>Resumen por integrante</h3><div class="desc">Progreso de pagos de cada persona.</div><div id="giftPeople"></div></div>
+      <div class="card"><div class="section-title-row"><h3>Estado por cuota</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Total esperado vs. monto ya pagado por cada cuota.</div></div><div class="desc mobile-info-source">Total esperado vs. monto ya pagado por cada cuota.</div><div class="chart-wrap"><canvas id="giftChart"></canvas></div></div>
+      <div class="card"><div class="section-title-row"><h3>Resumen por integrante</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Progreso de pagos de cada persona.</div></div><div class="desc mobile-info-source">Progreso de pagos de cada persona.</div><div id="giftPeople"></div></div>
     </div>
     <div class="table-card"><div class="table-head"><h3 id="giftTitle"></h3><span id="giftTableStatus">Seguimiento del grupo</span></div><div class="table-scroll"><table id="giftTable"></table></div></div>
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v65.1226</footer>
+    <footer class="app-version" aria-label="Versión de la app">v69.1226</footer>
   </div>
 </div>
 
@@ -801,7 +838,7 @@ body.dark .app-version{opacity:.58}
 
 <div class="modal-backdrop" id="adminModal">
   <div class="modal" style="max-width:860px">
-    <div class="modal-head"><h2>Administrar datos</h2><button class="close" id="closeAdminModal">×</button></div>
+    <div class="modal-head"><h2>Administrar datos</h2><div class="modal-head-actions"><div class="modal-head-tools"><button class="btn toolbar-icon-btn small" id="adminImportStateBtn" type="button" title="Importar respaldo" aria-label="Importar respaldo">⭱</button><button class="btn toolbar-icon-btn small" id="adminExportStateBtn" type="button" title="Exportar respaldo" aria-label="Exportar respaldo">⭳</button></div><button class="close" id="closeAdminModal">×</button></div></div>
     <div class="local-note">Los cambios de esta sección se guardan en tu cuenta y se sincronizan automáticamente. Si eliminás algo, podés restaurarlo desde esta misma sección.</div>
 
     <div class="admin-section" style="margin-top:14px">
@@ -3140,6 +3177,73 @@ function setupChangeManager(){
   $('#changeRequestList')?.addEventListener('click',e=>{const save=e.target.closest('[data-save-change]'),del=e.target.closest('[data-delete-change]');if(!save&&!del)return;const idx=Number((save||del).dataset[save?'saveChange':'deleteChange']);if(!Number.isInteger(idx)||!local.changeRequests[idx])return;if(save){const value=$(`[data-change-input="${idx}"]`)?.value.trim();if(!value)return;local.changeRequests[idx].text=value;local.changeRequests[idx].updatedAt=new Date().toISOString()}else{local.changeRequests.splice(idx,1)}saveLocal();renderChangeRequests()});
 }
 
+function setupAdminBackupButtons(){
+  $('#adminImportStateBtn')?.addEventListener('click',()=>$('#importStateBtn')?.click());
+  $('#adminExportStateBtn')?.addEventListener('click',()=>$('#exportBtn')?.click());
+}
+function addMobileInfoTrigger(container,heading,source){
+  if(!container||!heading||!source||heading.dataset.mobileInfoBound) return;
+  const text=(source.textContent||'').trim();
+  if(!text) return;
+  heading.dataset.mobileInfoBound='1';
+  source.classList.add('mobile-info-source');
+  const row=document.createElement('div');
+  row.className='section-title-row';
+  heading.parentNode.insertBefore(row,heading);
+  row.appendChild(heading);
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='mobile-info-trigger';
+  btn.innerHTML='<svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
+  btn.setAttribute('aria-label','Ver información');
+  const pop=document.createElement('div');
+  pop.className='mobile-info-popover';
+  pop.textContent=text;
+  row.appendChild(btn);
+  row.appendChild(pop);
+
+}
+function setupMobileInfoLegends(){
+  const bind=()=>{
+    [
+      ['.card',':scope > h3',':scope > .desc'],
+      ['.saving-market-head > div:first-child',':scope > h3',':scope > .desc'],
+      ['.chart-card-head .copy',':scope > h3',':scope > .desc'],
+      ['.table-head > div',':scope > h3',':scope > span'],
+      ['.cards-page-copy',':scope > h2',':scope > p']
+    ].forEach(([containerSel,headingSel,descSel])=>{
+      document.querySelectorAll(containerSel).forEach(container=>{
+        const heading=container.querySelector(headingSel), desc=container.querySelector(descSel);
+        if(heading&&desc) addMobileInfoTrigger(container,heading,desc);
+      });
+    });
+  };
+  bind();
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('.mobile-info-trigger');
+    if(btn){
+      e.stopPropagation();
+      const row=btn.closest('.section-title-row'),pop=row?.querySelector('.mobile-info-popover');
+      if(!pop)return;
+      const source=row.nextElementSibling;
+      if(source?.classList.contains('mobile-info-source'))pop.textContent=source.textContent.trim();
+      $$('.mobile-info-popover.show').forEach(x=>{if(x!==pop){x.classList.remove('show');x.parentElement?.querySelector('.mobile-info-trigger')?.setAttribute('aria-expanded','false')}});
+      const visible=pop.classList.toggle('show');
+      btn.setAttribute('aria-expanded',String(visible));
+      return;
+    }
+    if(!e.target.closest('.mobile-info-popover')){$$('.mobile-info-popover.show').forEach(x=>{x.classList.remove('show');x.parentElement?.querySelector('.mobile-info-trigger')?.setAttribute('aria-expanded','false')})}
+  });
+}
+
+function setupMarketScrollSeparation(){
+  const scroller=document.querySelector('.saving-market-card .table-scroll');
+  if(!scroller)return;
+  const update=()=>scroller.classList.toggle('is-hscrolled',scroller.scrollLeft>2);
+  scroller.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update,{passive:true});
+  requestAnimationFrame(update);
+}
 function setupModal(){
   const modal=$('#modal'), close=()=>modal.classList.remove('show');
   $('#addBtn').addEventListener('click',()=>{if(isMobileDashboard()){openMobileExpenseFlow();return}resetExpenseFormForAdd();modal.classList.add('show')});
@@ -3178,7 +3282,7 @@ function setupModal(){
     const blob=new Blob([JSON.stringify(local,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo_mis_gastos.json';a.click();URL.revokeObjectURL(a.href);
   });
 }
-setTabs(); setupTheme(); setupAdmin(); setupCardBilling(); setupModal(); setupSavingModal(); setupGiftModal(); setupSavingsTableInteractions(); setupMarketTracking(); setupChangeManager(); setupMobileExperience(); if(isMobileDashboard())renderVariables(); else renderSummary(); refreshInflationData(); fetchFxData(); setupCloud();
+setTabs(); setupTheme(); setupAdmin(); setupCardBilling(); setupModal(); setupSavingModal(); setupGiftModal(); setupSavingsTableInteractions(); setupMarketTracking(); setupChangeManager(); setupAdminBackupButtons(); setupMobileInfoLegends(); setupMarketScrollSeparation(); setupMobileExperience(); if(isMobileDashboard())renderVariables(); else renderSummary(); refreshInflationData(); fetchFxData(); setupCloud();
 </script>
 </body>
 </html>
