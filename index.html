@@ -488,6 +488,56 @@ body.dark .app-version{opacity:.58}
   #ahorros #savingMarketRefreshBtn .market-refresh-symbol{display:none}
 }
 
+
+/* v72: título y controles de cotización centrados; actualización discreta en móvil */
+@media(max-width:700px){
+  #ahorros .saving-market-head{
+    align-items:center;column-gap:10px;min-height:31px;
+  }
+  #ahorros .saving-market-head>div:first-child{
+    display:flex;align-items:center;align-self:center;min-width:0;
+  }
+  #ahorros .saving-market-head .section-title-row{    align-items:center;min-height:30px;gap:7px;
+  }
+  #ahorros .saving-market-head .section-title-row h3{
+    margin:0;line-height:1.25;
+  }
+  #ahorros .saving-market-actions{
+    align-self:center;justify-self:end;display:flex;flex-direction:row;
+    align-items:center;justify-content:flex-end;gap:7px;
+  }
+  #ahorros #savingMarketStatus{
+    align-self:center;line-height:1.2;margin:0;
+  }
+  #ahorros #savingMarketRefreshBtn{
+    display:inline-grid;place-items:center;
+    width:28px;height:28px;min-width:28px;min-height:28px;
+    flex:0 0 28px;padding:0;border-radius:8px;
+    color:color-mix(in srgb,var(--accent) 76%,var(--muted));
+    background:color-mix(in srgb,var(--accent) 12%,var(--panel2));
+    border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));
+    box-shadow:none;transition:background .15s ease,border-color .15s ease;
+  }
+  #ahorros #savingMarketRefreshBtn:is(:hover,:active){
+    filter:none;background:color-mix(in srgb,var(--accent) 23%,var(--panel2));
+    border-color:color-mix(in srgb,var(--accent) 33%,var(--border));
+  }
+  #ahorros #savingMarketRefreshBtn:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;
+  }
+  #ahorros #savingMarketRefreshBtn .market-refresh-symbol{
+    display:grid;place-items:center;width:100%;height:100%;font-size:0;
+  }
+  #ahorros #savingMarketRefreshBtn .market-refresh-symbol svg{
+    width:16px;height:16px;display:block;fill:none;stroke:currentColor;
+    stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  }
+}
+@media(max-width:370px){
+  #ahorros .saving-market-head{align-items:center}
+  #ahorros .saving-market-actions{align-items:center}
+}
+
 </style>
 </head>
 <body class="auth-pending">
@@ -680,7 +730,7 @@ body.dark .app-version{opacity:.58}
     <div class="card saving-market-card">
       <div class="saving-market-head">
         <div><div class="section-title-row"><h3>Cartera a mercado</h3><button type="button" class="mobile-info-trigger" aria-label="Información sobre esta sección" aria-expanded="false" title="Ver información"><svg class="info-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="12" cy="6.35" r="1.65" fill="currentColor"/><path d="M12 10.75v6.85" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="mobile-info-popover" role="note">Cotizaciones de Yahoo Finance para las posiciones con símbolo disponible. El P&amp;L es aproximado contra el neto histórico de movimientos.</div></div><div class="desc mobile-info-source" style="margin-bottom:0">Cotizaciones de Yahoo Finance para las posiciones con símbolo disponible. El P&amp;L es aproximado contra el neto histórico de movimientos.</div></div>
-        <div class="saving-market-actions"><span class="market-status" id="savingMarketStatus">Sin actualizar</span><button class="btn primary" type="button" id="savingMarketRefreshBtn" title="Actualizar cotizaciones" aria-label="Actualizar cotizaciones"><span class="market-refresh-symbol" aria-hidden="true">⟳</span><span class="market-refresh-text">Actualizar</span></button></div>
+        <div class="saving-market-actions"><span class="market-status" id="savingMarketStatus">Sin actualizar</span><button class="btn primary" type="button" id="savingMarketRefreshBtn" title="Actualizar cotizaciones" aria-label="Actualizar cotizaciones"><span class="market-refresh-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11a8 8 0 1 0-2.5 6"/><path d="M20 5v6h-6"/></svg></span><span class="market-refresh-text">Actualizar</span></button></div>
       </div>
       <div class="grid-kpi market-kpis" id="savingMarketKpis"></div>
       <div class="table-scroll"><table class="market-table" id="savingMarketTable"></table></div>
@@ -723,7 +773,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v71.1226</footer>
+    <footer class="app-version" aria-label="Versión de la app">v72.1226</footer>
   </div>
 </div>
 
@@ -946,8 +996,7 @@ body.dark .app-version{opacity:.58}
       <div class="admin-inline">
         <div class="field"><label id="fixedSpecialMonthLabel">Mes</label><input type="month" id="fixedSpecialMonth"></div>
         <div class="field"><label>Importe ARS</label><input type="number" min="0.01" step="0.01" id="fixedSpecialAmount" placeholder="80000"></div>
-        <button type="button" class="btn primary" id="addFixedSpecialBtn">Agregar / actualizar</button>
-      </div>
+        <button type="button" class="btn primary" id="addFixedSpecialBtn">Agregar / actualizar</button>      </div>
     </div>
 
     <div class="admin-section">
@@ -1446,8 +1495,7 @@ function updateEntry(key,patch){
   }
   saveLocal();refreshDataViews();
 }
-function normalizeCloudState(state){
-  const x=state&&typeof state==='object'&&!Array.isArray(state)?state:{};
+function normalizeCloudState(state){  const x=state&&typeof state==='object'&&!Array.isArray(state)?state:{};
   x.variables=Array.isArray(x.variables)?x.variables:[];
   x.fixed=Array.isArray(x.fixed)?x.fixed:[];
   x.savings=Array.isArray(x.savings)?x.savings:[];
@@ -1946,7 +1994,6 @@ function renderFixed(){
     ['Suscripciones',money(subs.reduce((s,x)=>s+Number(x.amount||0)*(x.currency==='USD'?fxFor(m):1),0)),`${subs.length} activas`],
     ['Compromisos activos',String(rows.length),`TC ${nf.format(fxFor(m))} ARS/USD`]
   ].map(k=>`<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');
-
   const histBase=BASE.fixedTotals.map(x=>({m:ym(x.month),v:adjustedFixedTotal(ym(x.month)),type:'Real'}));
   const lastBaseHistMonth=histBase.length?histBase[histBase.length-1].m:null;
   const now=new Date();
@@ -2446,8 +2493,7 @@ async function fetchYahooFallback(symbol){
   const price=Number(meta.regularMarketPrice??last),previousClose=Number(meta.previousClose??meta.chartPreviousClose);
   return {symbol,price:Number.isFinite(price)?price:null,previousClose:Number.isFinite(previousClose)?previousClose:null,currency:meta.currency||'',exchange:meta.exchangeName||meta.fullExchangeName||'',marketState:meta.marketState||'',time:meta.regularMarketTime||null,changePercent:Number.isFinite(previousClose)&&previousClose!==0&&Number.isFinite(price)?(price-previousClose)/previousClose*100:null};
 }
-async function loadYahooQuotes(symbols){
-  try{
+async function loadYahooQuotes(symbols){  try{
     const r=await fetch(`/api/yahoo?symbols=${encodeURIComponent(symbols.join(','))}`,{cache:'no-store'});
     if(r.ok){const j=await r.json();if(Array.isArray(j.quotes))return j.quotes}
   }catch(_){ }
@@ -2946,8 +2992,7 @@ function refreshVisiblePage(){
   if(active==='tarjetas') renderCards();
   if(active==='ingresos') renderIncome();
   if(active==='ahorros') renderSavings();
-  if(active==='regalos') renderGifts();
-}
+  if(active==='regalos') renderGifts();}
 function setupTheme(){
   const saved = localStorage.getItem('mateo_gastos_theme');
   const preferred = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
