@@ -874,7 +874,7 @@ body.dark .app-version{opacity:.58}
   </section>
   <div class="app-footer-tools">
     <button type="button" class="app-change-link" id="openChangeManager">Agregar cambio</button>
-    <footer class="app-version" aria-label="Versión de la app">v79.1226</footer>
+    <footer class="app-version" aria-label="Versión de la app">v80.1226</footer>
   </div>
 </div>
 
@@ -3461,11 +3461,49 @@ function mobileExpenseType(){return $('#mobileExpenseFlow')?.dataset.expenseType
 function toggleMobileFixedInstallments(){const field=$('#mexpInstallmentsField');if(!field)return;field.style.display=(mobileExpenseType()==='fixed'&&($('#mexpFixedClass')?.value||'Cuotas')==='Cuotas')?'block':'none'}
 function setMobileExpenseType(type){const flow=$('#mobileExpenseFlow');if(!flow)return;const value=type==='fixed'?'fixed':'variable';flow.dataset.expenseType=value;$$('#mexpTypeToggle [data-mexp-type]').forEach(btn=>btn.classList.toggle('active',btn.dataset.mexpType===value));$('#mexpVariableFields')?.classList.toggle('hidden',value==='fixed');$('#mexpFixedFields')?.classList.toggle('show',value==='fixed');const save=$('#mexpSave');if(save)save.textContent=value==='fixed'?'Guardar gasto fijo':'Guardar gasto';toggleMobileFixedInstallments()}
 function mobileExpenseExpression(){return $('#mobileExpenseFlow')?.dataset.expression||''}
-function setMobileExpenseExpression(expr){
+function displayMobileExpenseExpression(expr){
+  // La expresión pequeña usa separadores argentinos, pero el cálculo conserva
+  // números sin separadores de miles para evitar confundir 25.000 con 25.
+  return String(expr||'').replace(/(?:\d+(?:\.\d*)?|\.\d+)/g,part=>{
+    const [whole,decimal]=part.split('.');
+    const grouped=(whole||'0').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return decimal===undefined?grouped:grouped+','+decimal;
+  }).replace(/\*/g,' × ').replace(/\//g,' ÷ ').replace(/\+/g,' + ').replace(/-/g,' − ').trim();
+}
+function nextMobileExpenseExpression(expr,key){
+  expr=String(expr||'');
+  if(key==='clear')return '';
+  if(key==='back')return expr.slice(0,-1);
+  if(/^[+\-*/]$/.test(key)){
+    if(!expr)return key==='-'?'-':'';
+    if(/[+\-*/]$/.test(expr))return expr==='-'?'-':expr.slice(0,-1)+key;
+    try{
+      // Cada operador empieza una nueva operación desde el RESULTADO anterior.
+      // Ejemplo: 50000 / 2 + 5000 => 25000 + 5000, no se arrastra 50000 / 2.
+      return formatCalculatedAmount(evaluateAmountExpression(expr))+key;
+    }catch(_){return expr;}
+  }
+  if(key==='.'){
+    const current=expr.split(/[+\-*/]/).pop()||'';
+    if(current.includes('.'))return expr;
+    return expr+(current?'.':'0.');
+  }
+  if(!/^\d$/.test(key)||expr.length>=24)return expr;
+  if(expr==='0')return key;
+  return expr+key;
+}function setMobileExpenseExpression(expr){
   const flow=$('#mobileExpenseFlow');if(!flow)return;flow.dataset.expression=expr;
-  $('#mexpExpression').textContent=expr.replace(/\*/g,'×').replace(/\//g,'÷');
-  let display=expr||'0';
-  try{const val=evaluateAmountExpression(expr||'0');if(Number.isFinite(val))display=Intl.NumberFormat('es-AR',{maximumFractionDigits:2}).format(val)}catch(_){ }
+  $('#mexpExpression').textContent=displayMobileExpenseExpression(expr);
+  let display='0';
+  // Si el último toque fue un operador, mostramos el resultado acumulado,
+  // no una expresión incompleta (por ejemplo, "25000+").
+  const preview=/[+\-*/]$/.test(expr)&&expr!=='-'?expr.slice(0,-1):expr;
+  if(preview&&preview!=='-'){
+    try{
+      const val=evaluateAmountExpression(preview);
+      if(Number.isFinite(val))display=Intl.NumberFormat('es-AR',{maximumFractionDigits:2}).format(val);
+    }catch(_){display=displayMobileExpenseExpression(expr);}
+  }
   $('#mexpAmountDisplay').textContent=display;
 }
 function setupMobileExperience(){
@@ -3488,10 +3526,11 @@ function setupMobileExperience(){
   $('#mobileMovementsClose').addEventListener('click',()=>{$('#mobileMovementsSheet').classList.remove('show');$('#mobileMovementsSheet').setAttribute('aria-hidden','true')});
   $('#mobileMovementsSheet').addEventListener('click',e=>{if(e.target===$('#mobileMovementsSheet'))$('#mobileMovementsClose').click();const edit=e.target.closest('[data-mobile-edit-expense]');if(edit){$('#mobileMovementsClose').click();openExpenseEdit(edit.dataset.mobileEditExpense)}const del=e.target.closest('[data-mobile-delete-expense]');if(del){requestDelete(del.dataset.mobileDeleteExpense);renderVariables();}});
   $('#mexpCancel').addEventListener('click',closeMobileExpenseFlow);$('#mexpCancel2').addEventListener('click',closeMobileExpenseFlow);$('#mexpBack').addEventListener('click',()=>{$('#mexpDetailsStep').classList.remove('active');$('#mexpAmountStep').classList.add('active')});
-  $('#mexpKeypad').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;const k=b.dataset.key;let expr=mobileExpenseExpression();if(k==='clear')expr='';else if(k==='back')expr=expr.slice(0,-1);else{if(expr.length>=24)return;expr+=k}setMobileExpenseExpression(expr)});
+  $('#mexpKeypad').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;setMobileExpenseExpression(nextMobileExpenseExpression(mobileExpenseExpression(),b.dataset.key))});
   $('#mexpNext').addEventListener('click',()=>{let val;try{val=evaluateAmountExpression(mobileExpenseExpression());}catch(_){return}if(!(val>0))return;$('#mobileExpenseFlow').dataset.amount=String(val);$('#mexpAmountSummary').textContent=money(val,'ARS');$('#mexpAmountStep').classList.remove('active');$('#mexpDetailsStep').classList.add('active');requestAnimationFrame(()=>$('#mexpName').focus())});
   $('#mexpCategoryChips').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-cat]');if(!b)return;$('#mexpCategory').value=b.dataset.mexpCat;$$('.mexp-category-chip').forEach(x=>x.classList.toggle('active',x===b))});
-  $('#mexpCategory').addEventListener('change',()=>{$$('.mexp-category-chip').forEach(x=>x.classList.toggle('active',x.dataset.mexpCat===$('#mexpCategory').value))});  $('#mexpTypeToggle').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-type]');if(!b)return;setMobileExpenseType(b.dataset.mexpType)});
+  $('#mexpCategory').addEventListener('change',()=>{$$('.mexp-category-chip').forEach(x=>x.classList.toggle('active',x.dataset.mexpCat===$('#mexpCategory').value))});
+  $('#mexpTypeToggle').addEventListener('click',e=>{const b=e.target.closest('[data-mexp-type]');if(!b)return;setMobileExpenseType(b.dataset.mexpType)});
   $('#mexpFixedClass').addEventListener('change',toggleMobileFixedInstallments);
   $('#mexpNewCategoryBtn').addEventListener('click',()=>{const row=$('#mexpNewCategoryRow');row.classList.toggle('show');if(row.classList.contains('show'))requestAnimationFrame(()=>$('#mexpNewCategoryInput').focus())});
   $('#mexpAddCategoryConfirm').addEventListener('click',()=>{const value=$('#mexpNewCategoryInput').value.trim();if(!value)return;if(!addVariableCategory(value))return;const cats=availableVariableCategories(),usage=groupSum(allVariables(),x=>x.category,()=>1),topCats=[...cats].sort((a,b)=>(usage[b]||0)-(usage[a]||0)||a.localeCompare(b,'es')).slice(0,7);$('#mexpCategory').innerHTML=cats.map(c=>`<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');$('#mexpCategory').value=value;$('#mexpCategoryChips').innerHTML=topCats.map(c=>`<button type="button" class="mexp-category-chip ${c===value?'active':''}" data-mexp-cat="${escHtml(c)}">${escHtml(c)}</button>`).join('');$('#mexpNewCategoryInput').value='';$('#mexpNewCategoryRow').classList.remove('show')});
